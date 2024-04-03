@@ -16,7 +16,7 @@ Santiago Alvarez (s.alvarez112@uniandes.edu.co)
 ***
 
 ## Contenido
-* Arquitectura
+* Arquitectura y diseños
 * Plan de pruebas de cargas
 * Evidencias
 
