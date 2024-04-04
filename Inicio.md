@@ -17,6 +17,7 @@ Santiago Alvarez (s.alvarez112@uniandes.edu.co)
 
 ## Contenido
 * Arquitectura y diseños
+La vamos a hacer en un MIRO
 * Plan de pruebas de cargas
 * Resultados y evidencias
 
