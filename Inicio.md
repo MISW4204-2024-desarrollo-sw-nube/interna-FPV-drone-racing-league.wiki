@@ -15,11 +15,33 @@ Santiago Alvarez (s.alvarez112@uniandes.edu.co)
 
 ***
 
+## Reglas de Juego
+
+1. Martes nos encontramos a las 7:30 p.m. para revisar lo que hay que entregar en la semana.
+2. Comunicarse con empatía.
+3. Canales de comunicación: Slack y correo electrónico.
+4. Flexibilidad en temas de presencialidad.
+5. Comunicar impedimentos, levantar la mano y comunicarse con el equipo mediante los canales de comunicación de manera oportuna.
+
 ## Contenido
 * Arquitectura y diseños
-La vamos a hacer en un MIRO
+
+La vamos a hacer en un MIRO.
+
 * Plan de pruebas de cargas
+
+
+
 * Resultados y evidencias
+
+## Entrega 1
+
+- [ ] API Rest funcional
+- [ ] Implementación de despliegue en contenedores. (docker-compose)
+- [ ] Video de presentación (con todos los integrantes). ¿Qué debemos presentar?
+  - La entrega de la aplicación y la documentación debe realizarse en el repositorio de GitHub/GitLab asociado en la siguiente semana. Recuerde, cada grupo debe preparar un video de sustentación de máximo 20 minutos para realizar la entrega, si tiene inquietudes de los elementos relevantes para destacar en el video comuníquese con los tutores del curso.
+- [ ] Documento de la arquitectura. Se deberá entregar un documento E1-Arquitectura-de-la-aplicación.
+- [ ] Colecciones, documentación y escenarios de pruebas en Postman. ¿Qué significa un escenario de prueba en postman?
 
 
 
