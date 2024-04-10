@@ -1,6 +1,6 @@
 # Objetivo
 
-## Objetivos específicos
+# Objetivos específicos
 
 # Descripción general
 
