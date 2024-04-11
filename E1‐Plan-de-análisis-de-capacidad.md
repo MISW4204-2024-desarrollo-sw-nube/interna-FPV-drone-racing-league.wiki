@@ -44,8 +44,8 @@ Medir la seguridad de la implementación.
 
 # ¿Cuáles son los escenarios de prueba? 
 
-[escenario-1]()
-[escenario-2]()
+[escenario-1](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/wiki/Escenario-1-Semana-2)
+[escenario-2](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/wiki/Escenario-2-Semana-2)
 
 # ¿Cuáles son los parámetros de configuración?
 
