@@ -1,6 +1,6 @@
 # Objetivo
 
-Determinar la cantidad de usuarios concurrentes (carga artificial) que la aplicación soporta sin degradar su rendimiento.
+Determinar la cantidad de usuarios concurrentes que la aplicación soporta sin degradar su rendimiento.
 
 # Objetivos específicos
 
@@ -9,12 +9,11 @@ Determinar limite superior de usuarios concurrentes donde el 95% de las respuest
 Determinar limite superior de solicitudes procesadas por minuto dadas la condiciones de 20ms de tiempo de respuesta con un 95% de respuestas válidas.
 
 # Descripción general
-
-Hacer pruebas de carga, con un video corto, donde la cantidad de usuarios va incrementando con el tiempo. Se espera hacer multiples pruebas de carga y medir el tiempo de respuesta y la cantidad de respuestas válidas e inválidas. 
+Implementar pruebas de rendimiento que permitan evaluar y determinar las capacidades y limitaciones en los tiempos de respuestas (latencia) y capacidad de procesamiento de un Rest API para el procesamiento asíncrono o en batch de archivos de videos. 
 
 # Tipos de pruebas a realizar
 
-Pruebas de carga.
+Pruebas de carga y estrés.
 
 # Criterios de aceptación
 
