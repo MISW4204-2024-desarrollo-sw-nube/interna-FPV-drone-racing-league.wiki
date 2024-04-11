@@ -6,6 +6,7 @@ Determinar la cantidad de usuarios concurrentes que la aplicación soporta sin d
 
 Determinar limite superior de usuarios concurrentes con un tiempo promedio de respuesta del endpoint de carga de videos menor a 20ms.
 Determinar limite superior de usuarios concurrentes donde el 95% de las respuestas sean válidas.
+Determinar limite superior de solicitudes procesadas por minuto dadas la condiciones de 20ms de tiempo de respuesta con un 95% de respuestas válidas.
 
 # Descripción general
 
@@ -22,14 +23,39 @@ El uso de la CPU y la RAM no deben superar el 60% y 60% respectivamente.
 
 # Datos de prueba
 
-Archivos de video pequeños (<5minutos)
+Archivos de video pequeños de 20 segundos y cuyo peso sea de máximo 3Mbs.
 
 # Iteraciones
 
+La idea es hacer varias iteraciones con dos objetivos:
+
+1. Encontrar la cantidad máxima de usuarios concurrentes donde el sistema se mantiene estable. Esto debe suceder una cantidad indefinida de veces hasta cumplir el objetivo.
+2. Verificar si la cantidad máxima encontrar si cumple con los objetivos de 20ms y 95%. Esto debe poderse replicar 3 veces seguidas obteniendo los mismos resultados.
+
 # Configuración del sistema
+
+- El sistema debe estar desplegado de manera reciente.
+- Todos los contenedores deben estar sanos.
+- Las herramientas (APM) para tomar mediciones sobre la aplicación están configuradas y funcionando correctamente.
+- Las herramientas para hacer las pruebas de carga sobre la aplicación están configuradas correctamente.
 
 # Herramientas para la prueba
 
+Pruebas de carga: JMeter / Gatling / ApacheBench
+
+APM: ???
+
 # Métricas
 
+- Tiempo promedio de respuesta
+- Cantidad de memoria siendo usada
+- Cantidad de CPU siendo usado
+- Porcentaje de respuestas válidas (no 500)
+- Cantidad de usuarios concurrentes
+- Cantidad de solicitudes por minuto
+
 # Riesgos
+
+- El tamaño de los videos no hará parte del análisis
+- No se tendrá en cuenta la disponibilidad del sistema (cuando tenga un fallo). Esto debido a que las pruebas se harán sobre una máquina local sin sistemas de detección y reacción frente a fallos
+- No se van a medir tiempos de procesamiento
