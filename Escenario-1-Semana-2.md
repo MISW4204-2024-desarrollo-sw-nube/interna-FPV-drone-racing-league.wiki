@@ -30,7 +30,10 @@ Archivos de video pequeños de 20 segundos y cuyo peso sea de máximo 3Mbs.
 La idea es hacer varias iteraciones con dos objetivos:
 
 1. Encontrar la cantidad máxima de usuarios concurrentes donde el sistema se mantiene estable. Esto debe suceder una cantidad indefinida de veces hasta cumplir el objetivo.
-2. Verificar si la cantidad máxima encontrar si cumple con los objetivos de 20ms y 95%. Esto debe poderse replicar 3 veces seguidas obteniendo los mismos resultados.
+  1. La primera iteración empieza con 100 usuarios concurrentes.
+  2. Se duplica la cantidad de usuarios concurrentes. Si no cumple con los objetivos planteados se reduce a la mitad entre la anterior iteración y la actual.
+  3. Se va probar hasta máximo 1000 usuarios concurrentes. 
+2. Verificar si la cantidad máxima encontrada si cumple con los objetivos de 20ms y 95%. Esto debe poderse replicarse 3 veces seguidas obteniendo los mismos resultados.
 
 # Configuración del sistema
 
