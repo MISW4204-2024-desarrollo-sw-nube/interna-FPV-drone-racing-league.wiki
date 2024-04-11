@@ -1,6 +1,6 @@
 # Objetivo
 
-Determinar la cantidad de usuarios concurrentes que la aplicación soporta sin degradar su rendimiento.
+Determinar la cantidad de usuarios concurrentes (carga artificial) que la aplicación soporta sin degradar su rendimiento.
 
 # Objetivos específicos
 
