@@ -18,9 +18,9 @@ Bajo alta cantidad de usuarios haciendo peticiones de procesamientos de videos:
 - tiempo promedio de respuesta del endpoint de carga de videos: 20ms.
 - 95% de respuestas válidas (no responden con errores 500)
 - tiempo promedio de procesamiento de un video: 5 minutos
-- tiempo promedio de procesamiento de un video pequeño (< 5 minutos de duración): 6 segundos
+- tiempo promedio de procesamiento de un video pequeño (< 20 segundos de duración): 6 segundos
 - tiempo promedio de procesamiento de un video grande (> 5 minutos de duración): 1 min
-- Cantidad de archivos pequeños (< 5 minutos de duración) procesados por unidad de tiempo: 10/min
+- Cantidad de archivos pequeños (< 20 segundos de duración) procesados por unidad de tiempo: 10/min
 - Cantidad de archivos grandes (> 5 minutos de duración) procesados por unidad de tiempo: 1/min
 - utilización de la máquina: que hace el procesamiento de videos: 60% de uso de CPU y 60% de uso de RAM.
 
