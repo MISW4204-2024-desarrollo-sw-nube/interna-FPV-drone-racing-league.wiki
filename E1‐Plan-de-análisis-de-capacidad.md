@@ -44,7 +44,7 @@ Medir la seguridad de la implementación.
 
 # ¿Cuáles son los escenarios de prueba? 
 
-## Escenario 1
+## [Escenario 1](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/wiki/Escenario-1-Semana-2)
 
 Determinar numero de usuarios concurrentes que la aplicación soporta sin degradar su rendimiento.
 
@@ -60,7 +60,7 @@ Determinar numero de usuarios concurrentes que la aplicación soporta sin degrad
 ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/7afca516-a6a6-4b57-8293-98c87c4edaee)
 
 
-## Escenario 2 
+## [Escenario 2](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/wiki/Escenario-2-Semana-2)
 
 Asegurar que el tiempo promedio de procesamiento de un video sea aceptable, es decir, que esté entre 6 y 45 segundos.
 
