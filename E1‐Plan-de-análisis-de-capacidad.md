@@ -48,13 +48,31 @@ Medir la seguridad de la implementación.
 
 Determinar numero de usuarios concurrentes que la aplicación soporta sin degradar su rendimiento.
 
+- Tiempo promedio de respuesta
+- Cantidad de memoria siendo usada
+- Cantidad de CPU siendo usado
+- Porcentaje de respuestas válidas (no 500)
+- Cantidad de usuarios concurrentes
+- Cantidad de solicitudes por minuto
+
 ## Escenario 2 
 
 Asegurar que el tiempo promedio de procesamiento de un video sea aceptable, es decir, que esté entre 6 y 45 segundos.
 
+- Tiempo de procesamiento de video (Celery)
+- Cantidad de memoria siendo usada
+- Cantidad de CPU siendo usado
+- Porcentaje de respuestas válidas (no 500)
+
 ## Escenario 3
 
 Determinar la cantidad máxima de tareas que se pueden procesar por minuto sin degradar el rendimiento de la aplicación.
+
+- Tiempo de procesamiento de video (Celery)
+- Cantidad de memoria siendo usada
+- Cantidad de CPU siendo usado
+- Cantidad de solicitudes por minuto
+- Escrituras en la base de datos
 
 # ¿Cuáles son los parámetros de configuración?
 
