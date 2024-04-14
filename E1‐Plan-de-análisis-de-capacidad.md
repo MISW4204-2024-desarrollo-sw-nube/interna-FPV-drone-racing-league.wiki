@@ -55,6 +55,11 @@ Determinar numero de usuarios concurrentes que la aplicación soporta sin degrad
 - Cantidad de usuarios concurrentes
 - Cantidad de solicitudes por minuto
 
+### Diagrama de despliegue adaptado
+
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/7afca516-a6a6-4b57-8293-98c87c4edaee)
+
+
 ## Escenario 2 
 
 Asegurar que el tiempo promedio de procesamiento de un video sea aceptable, es decir, que esté entre 6 y 45 segundos.
@@ -63,6 +68,11 @@ Asegurar que el tiempo promedio de procesamiento de un video sea aceptable, es d
 - Cantidad de memoria siendo usada
 - Cantidad de CPU siendo usado
 - Porcentaje de respuestas válidas (no 500)
+
+### Diagrama de componentes adaptado
+
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/57eaa473-668c-43e4-ae2b-bb771b15d411)
+
 
 ## Escenario 3
 
@@ -73,6 +83,10 @@ Determinar la cantidad máxima de tareas que se pueden procesar por minuto sin d
 - Cantidad de CPU siendo usado
 - Cantidad de solicitudes por minuto
 - Escrituras en la base de datos
+
+## Diagrama de despliegue adaptado
+
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/f9b00a7b-3a1b-4949-82cf-33c144d74752)
 
 # ¿Cuáles son los parámetros de configuración?
 
