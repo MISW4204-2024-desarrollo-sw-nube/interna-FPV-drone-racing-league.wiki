@@ -48,6 +48,8 @@ Medir la seguridad de la implementación.
 
 Determinar numero de usuarios concurrentes que la aplicación soporta sin degradar su rendimiento.
 
+### Métricas
+
 - Tiempo promedio de respuesta
 - Cantidad de memoria siendo usada
 - Cantidad de CPU siendo usado
@@ -64,6 +66,8 @@ Determinar numero de usuarios concurrentes que la aplicación soporta sin degrad
 
 Asegurar que el tiempo promedio de procesamiento de un video sea aceptable, es decir, que esté entre 6 y 45 segundos.
 
+### Métricas
+
 - Tiempo de procesamiento de video (Celery)
 - Cantidad de memoria siendo usada
 - Cantidad de CPU siendo usado
@@ -78,13 +82,15 @@ Asegurar que el tiempo promedio de procesamiento de un video sea aceptable, es d
 
 Determinar la cantidad máxima de tareas que se pueden procesar por minuto sin degradar el rendimiento de la aplicación.
 
+### Métricas
+
 - Tiempo de procesamiento de video (Celery)
 - Cantidad de memoria siendo usada
 - Cantidad de CPU siendo usado
 - Cantidad de solicitudes por minuto
 - Escrituras en la base de datos
 
-## Diagrama de despliegue adaptado
+### Diagrama de despliegue adaptado
 
 ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/f9b00a7b-3a1b-4949-82cf-33c144d74752)
 
