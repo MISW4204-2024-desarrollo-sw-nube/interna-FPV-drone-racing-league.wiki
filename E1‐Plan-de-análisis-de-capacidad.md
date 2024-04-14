@@ -80,4 +80,4 @@ Sus características son:
 
 Herramienta: Gatling
 
-Se configurará Gatling como se require en ambos escenarios, pero desde una aplicación de Kotlin compilada con gradle como manejador de versiones. Un ejemplo [acá](https://github.com/gatling/gatling-gradle-plugin-demo-kotlin). 
+Se configurará Gatling como se require en ambos escenarios, pero desde una aplicación de Kotlin compilada con gradle como manejador de versiones. Un ejemplo [acá](https://github.com/gatling/gatling-gradle-plugin-demo-kotlin). Se puede probar de manera local que las pruebas estén funcionando de manera correcta, pero las iteraciones se harán desde la instancia de ec2.
