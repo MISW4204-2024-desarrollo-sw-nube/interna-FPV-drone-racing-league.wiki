@@ -44,11 +44,40 @@ Medir la seguridad de la implementación.
 
 # ¿Cuáles son los escenarios de prueba? 
 
-[escenario-1](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/wiki/Escenario-1-Semana-2)
-[escenario-2](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/wiki/Escenario-2-Semana-2)
+## Escenario 1
+
+Determinar numero de usuarios concurrentes que la aplicación soporta sin degradar su rendimiento.
+
+## Escenario 2 
+
+Asegurar que el tiempo promedio de procesamiento de un video sea aceptable, es decir, que esté entre 6 y 45 segundos.
+
+## Escenario 3
+
+Determinar la cantidad máxima de tareas que se pueden procesar por minuto sin degradar el rendimiento de la aplicación.
 
 # ¿Cuáles son los parámetros de configuración?
 
+- El sistema debe estar desplegado de manera reciente.
+- Todos los contenedores deben estar sanos.
+- Las herramientas (APM) para tomar mediciones sobre la aplicación están configuradas y funcionando correctamente.
+- Las herramientas para hacer las pruebas de carga sobre la aplicación están configuradas correctamente.
+
 # Escenarios clave
 
+[escenario capa web](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/wiki/Escenario-1-Semana-2)
+[escenario procesamiento por lotes](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/wiki/Escenario-2-Semana-2)
+
 # Herramientas
+
+Se usará una máquina de EC2 que está configurada con un proyecto Gatling para correr las pruebas de carga. Esta máquina es de tipo t2.micro, pues es la que está disponible para estudiantes. 
+
+Sus características son:
+
+- 1 vCPU
+- 1 GiB de memoria
+- 30 GiB de memoria en disco (EBS)
+
+Herramienta: Gatling
+
+Se configurará Gatling como se require en ambos escenarios, pero desde una aplicación de Kotlin compilada con gradle como manejador de versiones. Un ejemplo [acá](https://github.com/gatling/gatling-gradle-plugin-demo-kotlin). 
