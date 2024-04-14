@@ -36,7 +36,7 @@ Pruebas de carga: Con una carga inicial baja (1 video en 10 segundos), pero que 
 La idea es hacer varias iteraciones con dos objetivos:
 
 1. Encontrar la cantidad máxima de usuarios concurrentes donde el sistema se mantiene estable. Esto debe suceder una cantidad indefinida de veces hasta cumplir el objetivo.
-2. Verificar si la cantidad máxima encontrar si cumple con los objetivos de 20ms y 95%. Esto debe poderse replicar 3 veces seguidas obteniendo los mismos resultados.
+2. Verificar si la cantidad máxima encontrar si cumple con los criterios de aceptación.
 
 # Configuración del sistema
 
