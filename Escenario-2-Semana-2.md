@@ -50,7 +50,7 @@ La idea es hacer varias iteraciones con dos objetivos:
 Pruebas de carga: Gatling
 
 APM: 
- - Prometheus + Grafana (servicios)
+ - [Prometheus + Grafana (servicios)](https://dev.to/ablx/monitoring-setup-with-docker-compose-part-2-grafana-385b)
  - [Celery Monitoring](https://docs.celeryq.dev/en/stable/userguide/monitoring.html#workers)
 
 # Métricas
