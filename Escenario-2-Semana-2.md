@@ -4,29 +4,32 @@ Asegurar que el tiempo promedio de procesamiento de un video sea aceptable, es d
 
 # Objetivos específicos
 
-tiempo promedio de procesamiento de un video: 45 segundos
-tiempo promedio de procesamiento de un video pequeño (< 20 segundos de duración): 6 segundos. 3Mbs
-tiempo promedio de procesamiento de un video grande (máximo 1 minutos de duración): 45 segundos
+- Identificar cual es el tiempo de procesamiento de un video pequeño o grande en situaciones de baja y alta carga.
+- Validar si el sistema cumple con los requisitos esperados.
+  - Procesamiento video corto: 6 segundos
+  - Procesamiento video largo: 5 minutos
+  - Procesamiento video corto: 6 segundos + tiempo de encolamiento
+  - Procesamiento video largo: 5 minutos + tiempo de encolamiento
 
 # Descripción general
 
-Hacer pruebas de carga, con un video corto, donde la cantidad de usuarios va incrementando con el tiempo. Se espera hacer multiples pruebas de carga y medir el tiempo de respuesta y la cantidad de respuestas válidas e inválidas. 
+Hacer pruebas de carga, con un video corto, donde la cantidad de usuarios va incrementando con el tiempo. Se espera hacer multiples pruebas de carga y medir el tiempo de procesamiento de un video. 
 
 # Tipos de pruebas a realizar
 
-Pruebas de carga.
+Pruebas de carga: Con una carga inicial baja (1 video en 10 segundos), pero que va aumentando hasta 10 videos por segundo.
 
 # Criterios de aceptación
 
-tiempo promedio de procesamiento de un video: 5 minutos
-tiempo promedio de procesamiento de un video pequeño (< 20 segundos de duración): 6 segundos. 3Mbs
-tiempo promedio de procesamiento de un video grande (máximo 1 minutos de duración): 45 segundos
-Cantidad de archivos pequeños (< 20 segundos de duración) procesados por unidad de tiempo: 10/min
-Cantidad de archivos grandes (máximo 1 minutos de duración) procesados por unidad de tiempo: 1.3/min
+- tiempo promedio de procesamiento de un video: 5 minutos
+- tiempo promedio de procesamiento de un video pequeño (< 20 segundos de duración): 6 segundos. 3Mbs
+- tiempo promedio de procesamiento de un video grande (máximo 1 minutos de duración): 5 minutos
 
 # Datos de prueba
 
-Archivos de video pequeños de 20 segundos y cuyo peso sea de máximo 3Mbs.
+- Cuenta de usuario con login y password compartida por todos los usuarios concurrentes.
+- Archivos de video pequeños de 20 segundos y cuyo peso sea de máximo 3Mbs.
+- Archivos de video grandes de 1 minuto o más
 
 # Iteraciones
 
@@ -44,13 +47,15 @@ La idea es hacer varias iteraciones con dos objetivos:
 
 # Herramientas para la prueba
 
-Pruebas de carga: JMeter / Gatling / ApacheBench
+Pruebas de carga: Gatling
 
-APM: ???
+APM: 
+ - Prometheus + Grafana (servicios)
+ - [Celery Monitoring](https://docs.celeryq.dev/en/stable/userguide/monitoring.html#workers)
 
 # Métricas
 
-- Tiempo promedio de respuesta
+- Tiempo de procesamiento de video (Celery)
 - Cantidad de memoria siendo usada
 - Cantidad de CPU siendo usado
 - Porcentaje de respuestas válidas (no 500)
@@ -59,6 +64,8 @@ APM: ???
 
 # Riesgos
 
-- El tamaño de los videos no hará parte del análisis
-- No se tendrá en cuenta la disponibilidad del sistema (cuando tenga un fallo). Esto debido a que las pruebas se harán sobre una máquina local sin sistemas de detección y reacción frente a fallos
-- No se van a medir tiempos de procesamiento
+No se va a medir:
+
+- Cantidad de archivos de video de un mismo tamaño por intervalo de tiempo
+- Tiempo de encolamiento de un video
+- Capacidad de encolamiento de videos (celery)
