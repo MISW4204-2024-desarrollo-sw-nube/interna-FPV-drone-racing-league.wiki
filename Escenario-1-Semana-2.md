@@ -1,12 +1,12 @@
 # Objetivo
 
-Determinar la cantidad de usuarios concurrentes que la aplicación soporta sin degradar su rendimiento.
+Determinar numero de usuarios concurrentes que la aplicación soporta sin degradar su rendimiento.
 
 # Objetivos específicos
 
-Determinar limite superior de usuarios concurrentes con un tiempo promedio de respuesta del endpoint de carga de videos menor a 20ms.
-Determinar limite superior de usuarios concurrentes donde el 95% de las respuestas sean válidas.
-Determinar limite superior de solicitudes procesadas por minuto dadas la condiciones de 20ms de tiempo de respuesta con un 95% de respuestas válidas.
+* Determinar cantidad de usuarios concurrentes cuyo tiempo promedio de respuesta del endpoint de carga de videos sea hasta 20ms.
+* Determinar cantidad de usuarios concurrentes cuyo porcentaje de respuestas validas (respuestas del servidor con status 201) retornadas por el endpoint de carga de videos sea del 95% como mínimo.
+* Determinar limite superior de solicitudes procesadas por minuto dadas la condiciones de 20ms de tiempo de respuesta con un 95% de respuestas válidas.
 
 # Descripción general
 Implementar pruebas de rendimiento que permitan evaluar y determinar las capacidades y limitaciones en los tiempos de respuestas (latencia) y capacidad de procesamiento de un Rest API para el procesamiento asíncrono o en batch de archivos de videos. 
