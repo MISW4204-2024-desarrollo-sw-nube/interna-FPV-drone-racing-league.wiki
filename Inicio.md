@@ -41,7 +41,8 @@ La vamos a hacer en un MIRO.
 - [ ] Video de presentación (con todos los integrantes). ¿Qué debemos presentar?
   - La entrega de la aplicación y la documentación debe realizarse en el repositorio de GitHub/GitLab asociado en la siguiente semana. Recuerde, cada grupo debe preparar un video de sustentación de máximo 20 minutos para realizar la entrega, si tiene inquietudes de los elementos relevantes para destacar en el video comuníquese con los tutores del curso.
 - [x] Documento de la arquitectura. Se deberá entregar un documento E1-Arquitectura-de-la-aplicación.
-- [ ] Colecciones, documentación y escenarios de pruebas en Postman.
+- [x] Colecciones, documentación y escenarios de pruebas en Postman. [link](https://api.postman.com/collections/9218623-c77a7c97-b5e8-40f7-be54-e627db5a2e45?access_key=PMAT-01HVFE1JD9JFGJCG2ZKN0A8Q8P).
+
 
 
 
