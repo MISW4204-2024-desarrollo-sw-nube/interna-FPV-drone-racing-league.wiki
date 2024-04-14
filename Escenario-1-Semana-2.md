@@ -13,7 +13,7 @@ Implementar pruebas de rendimiento que permitan evaluar y determinar las capacid
 
 # Tipos de pruebas a realizar
 
-Pruebas de carga y estrés.
+Pruebas de capacidad. Se busca encontrar la capacidad máxima de usuarios concurrentes, que quieran editar videos, que soporta el sistema.
 
 # Criterios de aceptación
 
