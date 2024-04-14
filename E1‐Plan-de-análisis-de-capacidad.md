@@ -65,8 +65,8 @@ Determinar la cantidad máxima de tareas que se pueden procesar por minuto sin d
 
 # Escenarios clave
 
-[escenario capa web](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/wiki/Escenario-1-Semana-2)
-[escenario procesamiento por lotes](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/wiki/Escenario-2-Semana-2)
+- [escenario capa web](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/wiki/Escenario-1-Semana-2)
+- [escenario procesamiento por lotes](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/wiki/Escenario-2-Semana-2)
 
 # Herramientas
 
