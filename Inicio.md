@@ -36,8 +36,8 @@ La vamos a hacer en un MIRO.
 
 ## Entrega 1
 
-- [x] API Rest funcional
-- [x] Implementación de despliegue en contenedores. (docker-compose)
+- [x] API Rest funcional [LINK](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league)
+- [x] Implementación de despliegue en contenedores. (docker-compose) [LINK](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league)
 - [x] Video de presentación (con todos los integrantes). [LINK](https://www.youtube.com/watch?v=vm-lXyCUTZw).
 - [x] Documento de la arquitectura. Se deberá entregar un documento E1-Arquitectura-de-la-aplicación. [LINK](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/tree/release-v1.0/documents)
 - [x] Colecciones, documentación y escenarios de pruebas en Postman. [LINK](https://api.postman.com/collections/9218623-c77a7c97-b5e8-40f7-be54-e627db5a2e45?access_key=PMAT-01HVFE1JD9JFGJCG2ZKN0A8Q8P).
