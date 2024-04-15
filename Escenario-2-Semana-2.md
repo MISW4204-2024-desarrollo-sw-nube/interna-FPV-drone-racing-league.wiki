@@ -8,8 +8,6 @@ Asegurar que el tiempo promedio de procesamiento de un video sea aceptable, es d
 - Validar si el sistema cumple con los requisitos esperados.
   - Procesamiento video corto: 6 segundos
   - Procesamiento video largo: 5 minutos
-  - Procesamiento video corto: 6 segundos + tiempo de encolamiento
-  - Procesamiento video largo: 5 minutos + tiempo de encolamiento
 
 # Descripción general
 
