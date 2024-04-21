@@ -214,6 +214,7 @@ Buscando probar que se es capaz de mantener la CPU bajo 60 durante 20s cuando se
 - [escenario1iteracion3-3.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15054601/escenario1iteracion3-3.zip)
 - [escenario1iteracion3-4.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15054606/escenario1iteracion3-4.zip)
 
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/bfe06e9a-dd9c-4168-ac3c-0a6f47ab3a0c)
 
 
 
