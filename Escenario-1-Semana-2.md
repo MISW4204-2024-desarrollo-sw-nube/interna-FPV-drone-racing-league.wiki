@@ -216,11 +216,20 @@ Buscando probar que se es capaz de mantener la CPU bajo 60 durante 20s cuando se
 
 ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/bfe06e9a-dd9c-4168-ac3c-0a6f47ab3a0c)
 
-## Cuellos de botellas
+## Conclusiones
+
+1. La cantidad máxima de usuarios concurrentes que mantiene el servicio estable (por lo menos CPU) está alrededor de 75. 
+2. Tener como criterio de aceptación 20ms no es posible dado nuestro caso de uso, puede subir a 1200 o 2000. 
+3. La cantidad máxima de usuarios sin degradar el sistema (95% de respuestas válidas) es 250 concurrentes.
+4. La memoria no es usada por nuestra aplicación.
+
+### Cuellos de botella
 
 1. Guardado de imágenes
   - Creemos que el gran cuello de botella de la API de flask es guardar archivos de manera síncrona al responder un llamado de un cliente. Guardar un archivo depende del tamaño del mismo y hace que los llamados a la api sean lentos.
 2. Transacciones en la base de datos
   - Después de guardar un archivo se guarda información en la base de datos, que no es mucha, pero igual es una conexión a un api externa que se hace de manera síncrona.
+3. Capacidad de cpu:
+  - Hay máquinas de GCP que tiene mejor balances de CPU/RAM, puede nos sean útiles. 
 
 
