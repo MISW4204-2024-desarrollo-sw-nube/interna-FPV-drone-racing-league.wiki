@@ -48,7 +48,16 @@ La vamos a hacer en un MIRO.
 ## Entrega 2
 
 - [] API Rest funcional [LINK](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league)
+     * Se realizaron ajustes según comentarios de entrega pasada 
 - [] Implementación de despliegue en GCP. (Google Cloud Platform) [LINK](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league)
+     * Se designaron 6 máquinas virtuales y 1 instancia de Cloud SQL:
+       * [api-gateway-instance](https://console.cloud.google.com/compute/instancesDetail/zones/us-east1-b/instances/api-gateway-instance?project=ifpv-drone-racing-league-003)
+       * [authenticator-instance](https://console.cloud.google.com/compute/instancesDetail/zones/us-east1-b/instances/authenticator-instance?project=ifpv-drone-racing-league-003)
+       * [nfs-server](https://console.cloud.google.com/compute/instancesDetail/zones/us-east1-b/instances/nfs-server?project=ifpv-drone-racing-league-003)
+       * [prometheus-grafana](https://console.cloud.google.com/compute/instancesDetail/zones/us-central1-a/instances/prometheus-grafana?project=ifpv-drone-racing-league-003)
+       * [uploader-instance](https://console.cloud.google.com/compute/instancesDetail/zones/us-east1-b/instances/uploader-instance?project=ifpv-drone-racing-league-003)
+       * [worker](https://console.cloud.google.com/compute/instancesDetail/zones/us-east1-b/instances/worker?project=ifpv-drone-racing-league-003)
+       * [ instancia-db](https://console.cloud.google.com/sql/instances/instancia-db/overview?project=ifpv-drone-racing-league-003)
 - [x] Video de presentación (con todos los integrantes). [LINK](https://www.youtube.com/watch?v=FGLry1fYvh4).
 - [] Documento de la arquitectura. Se deberá entregar un documento E2-Arquitectura-de-la-aplicación. [LINK]()
 - [x] Colecciones, documentación y escenarios de pruebas en Postman. [LINK](https://documenter.getpostman.com/view/9218623/2sA3BobXsuhttps://documenter.getpostman.com/view/9218623/2sA3BobXsu).
