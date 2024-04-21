@@ -93,4 +93,25 @@ sudo docker compose rm celery-exporter
 ## Iteración 1 *tiempo promedio de procesamiento dado 1 usuario cada 10 segundos hasta 10 usuarios por segundo*
 
 
+```kotlin
+init {
+    setUp(
+      signupLogin.injectOpen(atOnceUsers(1)),
+      processVideo.injectOpen(
+        rampUsersPerSec(0.1).to(10.0).during(180)
+      )
+    ).protocols(httpProtocol)
+  }
+```
+
+| Usuarios Concurrentes Iniciales | Usuarios concurrentes máximos| Tiempo para incrementar | 
+| ----------------------| ---------- | --------------------- |
+| 1 cada 10 segundos | 10 | 3 minutos | 20 |
+
+[escenario2iteracion1.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15055192/escenario2iteracion1.zip)
+
+1. El sistema empieza a encolar aun cuando se envía 1 proceso cada 10 segundos. Esto puede ser porque el tiempo que requiere para procesar un video es mayor a 10 segundos, lo que empieza a hacer una bola de nieve de encolamiento.
+
+## Iteración 2: *cual es el tiempo mínimo de procesamiento que mantiene los workers estables*
+1. 
 
