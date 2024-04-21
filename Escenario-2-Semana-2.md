@@ -118,7 +118,7 @@ init {
 ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/be42c9fa-d3b4-48b0-a8b7-fbd358cc6ad4)
 
 
-## Iteración 2: *cual es el tiempo mínimo de procesamiento que mantiene los workers estables*
+### Iteración 2: *cual es el tiempo mínimo de procesamiento que mantiene los workers estables*
 
 
 | Usuarios Concurrentes Iniciales | Usuarios concurrentes máximos| Tiempo para incrementar | 
@@ -132,17 +132,52 @@ init {
 
 ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/3067b07d-21f8-4cd3-9fb0-49210b8ea9f9)
 
-## Iteración 3: *cómo evito encolar*
+### Iteración 3: *cómo evito encolar*
+
+Para entender la capacidad de archivos pequeños que se pueden corren por unidad de tiempo es importante saber cual es el tiempo promedio que se demora un broker, con dos procesadores, en procesar un archivo de video. Esto lo podemos ver si la gráfica de las anteriores secciones es plana, en vez de logarítimo. Para esto se decidió inyectar una cantidad muy baja de usuarios, 1 cada 60 segundos que va aumentando hasta 1 cada 30 segundos. El objetivo es ver si la capacidad de celery de procesar un video está en este intervalo de tiempo.
 
 ```kotlin
 init {
     setUp(
       signupLogin.injectOpen(atOnceUsers(1)),
       processVideo.injectOpen(
-        rampUsersPerSec(1/60.0).to(1/60.0).during(300)
+        rampUsersPerSec(1/60.0).to(1/30.0).during(300)
       )
     ).protocols(httpProtocol)
   }
 ```
-  
 
+
+| Usuarios Concurrentes Iniciales | Usuarios concurrentes máximos| Tiempo para incrementar | 
+| ----------------------| ---------- | --------------------- |
+| 1 cada 60 segundos | 1 cada 30 segundos | 3 minutos |
+  
+[escenario2iteracion3.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15055315/escenario2iteracion3.zip)
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/dfe8734e-47f8-4ed7-9658-e7ff3a408072)
+
+1. La cantidad máxima de tareas por minuto son 2. 
+2. El promedio de tiempo que toma una tarea en procesar por cada archivo de video (pequeño) es de 30 segundos.
+3. No hubo encolamiento, la gráfica se mantuvo estable.
+
+## Archivos grandes
+
+Para la ejecución de estas iteraciones de usa el archivo Escenario2BigSimulation `gradle gatlingRun-cloud.Escenario2BigSimulation`
+
+# Iteración 1 *como evito encolar*
+
+Por lo visto en las iteraciones de archivos pequeños es importante entender cómo evito el encolamiento de archivos de procesamiento. 
+
+```kotlin
+init {
+    setUp(
+      signupLogin.injectOpen(atOnceUsers(1)),
+      processVideo.injectOpen(
+        rampUsersPerSec(1/60.0).to(1/30.0).during(300)
+      )
+    ).protocols(httpProtocol)
+  }
+```
+
+| Usuarios Concurrentes Iniciales | Usuarios concurrentes máximos| Tiempo para incrementar | 
+| ----------------------| ---------- | --------------------- |
+| 1 cada 60 segundos | 1 cada 30 segundos | 3 minutos |
