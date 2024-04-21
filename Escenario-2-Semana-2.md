@@ -188,3 +188,16 @@ init {
 
 [escenario2iteracion2.1.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15055523/escenario2iteracion2.1.zip)
 
+
+## Conclusiones
+
+Sin bajar la calidad del servicio.
+
+1. El sistema, en su estado actual, soporta 2 tareas de encolamiento por minuto para tareas cortas.
+2. El sistema soporta 1 tarea de encolamiento cada 5 minutos~ para tareas largas.
+
+### Cuellos de botella
+
+1. Tener un sólo worker de celery limita la capacidad de carga que se puede soportar. Podríamos tener workers para tareas pequeñas y para tareas grandes.
+2. La capacidad de procesamiento de la máquina que corre el worker también limita las capacidades de procesamiento en paralelo de celery, pues si hay dos cores celery puede usarlos para procesar dos tareas.
+3. La librería que estamos usando puede estar haciendo procesamiento extra. Podemos usar FFMPEG (que es lo que usa moviepy por debajo).
