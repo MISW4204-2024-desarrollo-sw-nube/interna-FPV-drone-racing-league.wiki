@@ -81,7 +81,7 @@ A su vez, esta cola parece que no afecta la velocidad de procesamiento, cuando s
 
 Para cada iteración se ejecutaron los siguientes comandos en la máquina virtual del worker:
 
-```shell
+```bash
 sudo docker compose stop celery
 sudo docker compose stop broker
 sudo docker compose rm celery
