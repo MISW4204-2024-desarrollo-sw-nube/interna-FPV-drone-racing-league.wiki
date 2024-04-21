@@ -15,6 +15,7 @@ Hacer pruebas de carga, con un video corto, donde la cantidad de usuarios va inc
 
 # Tipos de pruebas a realizar
 
+
 Pruebas de carga: Con una carga inicial baja (1 video en 10 segundos), pero que va aumentando hasta 10 videos por segundo.
 
 # Criterios de aceptación
@@ -77,6 +78,17 @@ Antes de hacer las pruebas por escenarios, nos parece valioso hacer un análisis
 ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/7d806d5a-444d-464d-9305-73c583ab6db0)
 
 A su vez, esta cola parece que no afecta la velocidad de procesamiento, cuando se pasa cierto número de solicitudes encoladas. Por eso mismo vemos que la gráfica de tiempo de procesamiento (de la tarea reportada en ese intervalo de tiempo) se comporta de manera logarítmica. 
+
+Para cada iteración se ejecutaron los siguientes comandos en la máquina virtual del worker:
+
+```shell
+sudo docker compose stop celery
+sudo docker compose stop broker
+sudo docker compose rm celery
+sudo docker compose rm broker
+sudo docker compose rm celery-exporter
+
+```
 
 ## Iteración 1 *tiempo promedio de procesamiento dado 1 usuario cada 10 segundos hasta 10 usuarios por segundo*
 
