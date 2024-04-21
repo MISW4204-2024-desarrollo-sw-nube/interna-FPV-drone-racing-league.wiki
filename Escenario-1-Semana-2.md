@@ -66,3 +66,27 @@ APM:
 - El tamaño de los videos no hará parte del análisis
 - No se tendrá en cuenta la disponibilidad del sistema (cuando tenga un fallo). Esto debido a que las pruebas se harán sobre una máquina local sin sistemas de detección y reacción frente a fallos
 - No se van a medir tiempos de procesamiento
+
+# Resultados
+
+## Prueba 1
+
+```kotlin
+init {
+    setUp(
+      signupLogin.injectOpen(atOnceUsers(1)),
+      processVideo.injectClosed(
+        incrementConcurrentUsers(2)
+          .times(10)
+          .eachLevelLasting(5)
+          .separatedByRampsLasting(2)
+          .startingFrom(1)
+      )
+    ).protocols(httpProtocol)
+  }
+```
+
+En el primer caso, como se ve en el snippet de código superior, se modificó el escenario1 para que corriera con 1 usuario concurrente que va aumentando de 2 en dos cada 5 segundos. Esto se hará 10 veces.
+
+Los resultados son los siguientes:
+
