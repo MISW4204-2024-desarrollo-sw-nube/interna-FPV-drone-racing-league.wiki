@@ -69,7 +69,21 @@ APM:
 
 # Resultados
 
-## Prueba 1
+Las pruebas se hicieron con Gatling desde una máquina local. [código](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/blob/develop/load-tests/src/gatling/kotlin/cloud/Escenario1Simulation.kt)
+
+## iteración 1 *máximo usuarios concurrentes para tener una latencia < 20ms*
+
+- Tiempo promedio de respuesta
+- Cantidad de memoria siendo usada
+- Cantidad de CPU siendo usado
+- Porcentaje de respuestas válidas (no 500)
+- Cantidad de usuarios concurrentes
+- Cantidad de solicitudes por minuto
+
+| Usuarios Concurrentes | Incremento | Tiempo por incremento | Cantidad de incrementos |
+| ----------------------| ---------- | --------------------- | ----------------------- |
+| 1 | 2 | 5 | 10 |
+
 
 ```kotlin
 init {
@@ -88,5 +102,92 @@ init {
 
 En el primer caso, como se ve en el snippet de código superior, se modificó el escenario1 para que corriera con 1 usuario concurrente que va aumentando de 2 en dos cada 5 segundos. Esto se hará 10 veces.
 
-Los resultados son los siguientes:
+Los resultados se pueden explorar en el siguiente zip:
 
+[escenari1iteracion1.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15053437/escenari1iteracion1.zip)
+
+Pero en resumen se puede pensar lo siguiente:
+
+1. El tiempo de respuesta no puede ser mínimo 20ms, pues en los casos más bajos se demora 700ms.
+  - ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/abb1f62e-8577-4242-930d-9d1729e36cdc)
+2. Hubo un 100% de respuestas válidas con esta cantidad de usuarios.
+3. El cpu no se aumentó con la carga máxima (35 usuarios concurrentes). 
+  - ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/c7c7a0ac-c36a-4110-8e20-5fe207a51dd6)
+4. La memoria no se acercó al 100% (2Gb) estuvo en 86 MiB (4%).
+
+## Iteración 2 *máximo usuarios concurrentes para tener un uso del CPU y/o RAM > 60%*
+
+| Usuarios Concurrentes | Incremento | Tiempo por incremento | Cantidad de incrementos |
+| ----------------------| ---------- | --------------------- | ----------------------- |
+| 10 | 5 | 5 | 20 |
+
+```kotlin
+init {
+    setUp(
+      signupLogin.injectOpen(atOnceUsers(1)),
+      processVideo.injectClosed(
+        incrementConcurrentUsers(5)
+          .times(20)
+          .eachLevelLasting(5)
+          .separatedByRampsLasting(2)
+          .startingFrom(10)
+      )
+    ).protocols(httpProtocol)
+  }
+```
+En la segunda iteración se buscó incrementar la cantidad de usuarios concurrentes inicial y la cantidad de usuarios que se aumentan en cada sub-iteración. Se inició con 10, se aumentá de 5 en 5 para llegar alrededor de 110 usuarios concurrentes.
+
+[escenario1iteracion2.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15053466/escenario1iteracion2.zip)
+
+Conclusiones:
+
+1. La cantidad de MS mínimos que esperabamos como criterio de aceptación es muy bajo. En la siguiente imágen se pueden ver los resultados para una candidad baja de usuarios concurrentes.
+  - ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/55a9995c-3764-460c-b4ca-a88a32a1856c)
+2. El 73% de los usuarios que hicieron solicitudes durante este tiempo recibieron respuesta en 1200 segundos o más.
+  - ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/fd7ffc33-cd3a-4e0d-b870-fb915cde7a6d)
+3. La CPU superó la cantidad esperada, 60% de uso, a la mitad de la prueba.
+  - ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/27724c56-ad1c-42e2-85cc-7c652b9d4961)
+  - Esto sucedió cuando se estaban enviando 84 usuarios concurrentes. 
+    - ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/3e32540e-ee72-4440-897f-ae02b4363376)
+
+## Iteración 3 *máximo usuarios concurrentes para tener porcentaje de error =~ 95%*
+
+| Usuarios Concurrentes | Incremento | Tiempo por incremento | Cantidad de incrementos |
+| ----------------------| ---------- | --------------------- | ----------------------- |
+| 50 | 10 | 5 | 20 |
+
+```kotlin
+init {
+    setUp(
+      signupLogin.injectOpen(atOnceUsers(1)),
+      processVideo.injectClosed(
+        incrementConcurrentUsers(10)
+          .times(20)
+          .eachLevelLasting(5)
+          .separatedByRampsLasting(2)
+          .startingFrom(50)
+      )
+    ).protocols(httpProtocol)
+  }
+```
+
+Como se ve en el código superior se incrementó sustancialmente la cantidad de usuarios concurrentes y la cantidad de usuarios que se ingresan por iteración. Se inició con 10, se incrementa 20 veces y se llega alrededor de 250 usuarios concurrentes.
+
+Pueden ver un ejemplo de los resultados de prueba:
+
+[escenario1iteracion3.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15053506/escenario1iteracion3.zip)
+
+Conclusiones: 
+1. La carga de 250 usuarios, o número cercanos, empieza a tener una tasa de respuestas incorrectas mayor. Cuando los usuarios se acercam a los 250 empiezan a tener errores. 
+ - ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/743d1e90-8c41-4313-9e9f-b90af85895ec)
+2. Esto se puede ver reflejado en el uso de CPU por los procesos, pues sobrepasan los límites de las máquinas.  
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/934628c5-4139-4268-9aa9-4ee74190708c)
+3. El 92% de las llamadas duran más de 1200ms. Revelando lo difícil que es cumplir el criterio de aceptación de 20ms o menos de tiempo de respuesta.
+
+
+## Conclusiones generales
+
+1. La base de datos no afecta el rendimiento:
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/2e82e2ef-b403-4c23-b463-be11b6c9e53a)
+2. Un criterio de aceptación de 20ms es muy bajo y nuestro sistema no lo soporta. Podríamos soportar un tiempo de respuesta de máximo de 2s.
+3. 
