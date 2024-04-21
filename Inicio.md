@@ -66,6 +66,5 @@ La vamos a hacer en un MIRO.
 - [] Documento de la arquitectura. Se deberá entregar un documento E2-Arquitectura-de-la-aplicación. [LINK]()
 - [x] Colecciones, documentación y escenarios de pruebas en Postman. [LINK](https://documenter.getpostman.com/view/9218623/2sA3BobXsu).
 - [] Plan de análisis de capacidad. [LINK]()
-- [] Video de resultados de análisis de capacidad. [LINK]().
 
 
