@@ -106,9 +106,10 @@ init {
   }
 ```
 
+
 | Usuarios Concurrentes Iniciales | Usuarios concurrentes máximos| Tiempo para incrementar | 
 | ----------------------| ---------- | --------------------- |
-| 1 cada 10 segundos | 10 | 3 minutos | 20 |
+| 1 cada 10 segundos | 10 | 3 minutos |
 
 [escenario2iteracion1.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15055192/escenario2iteracion1.zip)
 
@@ -118,5 +119,30 @@ init {
 
 
 ## Iteración 2: *cual es el tiempo mínimo de procesamiento que mantiene los workers estables*
-1. 
+
+
+| Usuarios Concurrentes Iniciales | Usuarios concurrentes máximos| Tiempo para incrementar | 
+| ----------------------| ---------- | --------------------- |
+| 1 cada 30 segundos | 1 cada 10 segundos | 2 minutos |
+
+[escenario2iteracion2.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15055227/escenario2iteracion2.zip)
+
+1. Las tareas tiene un tiempo relativamente constante. Todavía hay un leve encolamiento que aumenta la métrica de tiempo promedio por tarea
+2. El tiempo promedio por tarea está alrededor de 40s
+
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/3067b07d-21f8-4cd3-9fb0-49210b8ea9f9)
+
+## Iteración 3: *cómo evito encolar*
+
+```kotlin
+init {
+    setUp(
+      signupLogin.injectOpen(atOnceUsers(1)),
+      processVideo.injectOpen(
+        rampUsersPerSec(1/60.0).to(1/60.0).during(300)
+      )
+    ).protocols(httpProtocol)
+  }
+```
+  
 
