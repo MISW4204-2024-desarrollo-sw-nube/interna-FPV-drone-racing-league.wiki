@@ -112,6 +112,9 @@ init {
 
 1. El sistema empieza a encolar aun cuando se envía 1 proceso cada 10 segundos. Esto puede ser porque el tiempo que requiere para procesar un video es mayor a 10 segundos, lo que empieza a hacer una bola de nieve de encolamiento.
 
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/be42c9fa-d3b4-48b0-a8b7-fbd358cc6ad4)
+
+
 ## Iteración 2: *cual es el tiempo mínimo de procesamiento que mantiene los workers estables*
 1. 
 
