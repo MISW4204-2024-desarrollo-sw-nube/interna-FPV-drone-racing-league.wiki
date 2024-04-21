@@ -47,9 +47,9 @@ La vamos a hacer en un MIRO.
 
 ## Entrega 2
 
-- [] API Rest funcional [LINK](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league)
+- [x] API Rest funcional [LINK](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league)
      * Se realizaron ajustes según comentarios de entrega pasada 
-- [] Implementación de despliegue en GCP. (Google Cloud Platform) [LINK](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league)
+- [] Implementación de despliegue en GCP. (Google Cloud Platform) [LINK](link al release)
      * Se designaron 6 máquinas virtuales y 1 instancia de Cloud SQL:
        * [api-gateway-instance](https://console.cloud.google.com/compute/instancesDetail/zones/us-east1-b/instances/api-gateway-instance?project=ifpv-drone-racing-league-003)
        * [authenticator-instance](https://console.cloud.google.com/compute/instancesDetail/zones/us-east1-b/instances/authenticator-instance?project=ifpv-drone-racing-league-003)
