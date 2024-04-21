@@ -90,7 +90,9 @@ sudo docker compose rm celery-exporter
 
 ```
 
-## Iteración 1 *tiempo promedio de procesamiento dado 1 usuario cada 10 segundos hasta 10 usuarios por segundo*
+## Archivos pequeños
+
+### Iteración 1 *tiempo promedio de procesamiento dado 1 usuario cada 10 segundos hasta 10 usuarios por segundo*
 
 
 ```kotlin
