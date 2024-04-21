@@ -183,11 +183,35 @@ Conclusiones:
 2. Esto se puede ver reflejado en el uso de CPU por los procesos, pues sobrepasan los límites de las máquinas.  
 ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/934628c5-4139-4268-9aa9-4ee74190708c)
 3. El 92% de las llamadas duran más de 1200ms. Revelando lo difícil que es cumplir el criterio de aceptación de 20ms o menos de tiempo de respuesta.
+4. Los datos se mantienen haciendo varias iteraciones con la misma cantidad de usuarios concurrentes. Más de 250 concurrentes degrada la aplicación.
 
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/a90c9486-fad4-4950-b947-efdb6924939e)
+
+[escenario1iteracion3-1.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15054098/escenario1iteracion3-1.zip)
 
 ## Conclusiones generales
 
 1. La base de datos no afecta el rendimiento:
 ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/2e82e2ef-b403-4c23-b463-be11b6c9e53a)
 2. Un criterio de aceptación de 20ms es muy bajo y nuestro sistema no lo soporta. Podríamos soportar un tiempo de respuesta de máximo de 2s.
-3. 
+3. La cantidad máxima de usuarios que podemos soportar manteniendo el criterio de aceptación de 60% de CPU y ram es alrededor de 85 concurrentes.
+  - ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/0254f4d3-e320-4df1-abd2-d63e833962fb)
+4. Para veríficar la hipótesis se corrió el escenario 1 con:
+```kotlin
+ init {
+    setUp(
+      signupLogin.injectOpen(atOnceUsers(1)),
+      processVideo.injectClosed(
+        rampConcurrentUsers(50).to(85).during(60)
+      )
+    ).protocols(httpProtocol)
+  }
+
+```
+Buscando probar que se es capaz de mantener la CPU bajo 60 durante 20s cuando se tiene 75 usuarios concurrentes, iniciando en 50. Se puuede comprobar que estar alrededor de 85(<80) la aplicación se mantiene estable.
+
+[escenario1iteracion3-2.zip](https://github.com/MISW4204-2024-d
+esarrollo-sw-nube/interna-FPV-drone-racing-league/files/15054568/escenario1iteracion3-2.zip)
+[escenario1iteracion3-3.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15054601/escenario1iteracion3-3.zip)
+
+
