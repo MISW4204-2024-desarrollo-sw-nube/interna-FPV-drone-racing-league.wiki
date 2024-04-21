@@ -181,3 +181,10 @@ init {
 | Usuarios Concurrentes Iniciales | Usuarios concurrentes máximos| Tiempo para incrementar | 
 | ----------------------| ---------- | --------------------- |
 | 1 cada 60 segundos | 1 cada 30 segundos | 3 minutos |
+
+1. Se encolaron, pero la primera tarea en terminar duró 230 segundos en terminar.
+  - ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/28220e45-f262-4eb6-b49c-6454ad8236ce)
+2. Para evitar encolamiento, y que las tareas no se demoren para los usuarios es importante que, si son tareas largas, no haya mas de una cada 240 segundos0
+
+[escenario2iteracion2.1.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15055523/escenario2iteracion2.1.zip)
+
