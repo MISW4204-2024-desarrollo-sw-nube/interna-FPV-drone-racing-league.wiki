@@ -71,6 +71,11 @@ No se va a medir:
 - Tiempo de encolamiento de un video
 - Capacidad de encolamiento de videos (celery)
 
+
+# Entorno
+
+Las pruebas se dispararán a las máquinas virtuales que están montadas en GCP. Esto se hará desde el computador local de el tester que es capaz de correr y configurar [gatling](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/blob/develop/load-tests/src/gatling/kotlin/cloud/Escenario1Simulation.kt).
+
 # Resultados
 
 Antes de hacer las pruebas por escenarios, nos parece valioso hacer un análisis de los resultados obtenidos haciendo las pruebas al escenario 1. Primero, los archivos con los que se hicieron las pruebas de carga eran del mismo tamaño y longitud (3Mb y 20s). Segundo, la cantidad de carga que se ingresa al sistema parece no afectar la velocidad de procesamiento de celery. Ahora mismo, y como se verá en la siguiente imágen, hay una cola con 15,000 llamados de procesamiento.
