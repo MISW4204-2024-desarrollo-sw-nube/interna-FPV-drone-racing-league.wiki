@@ -53,7 +53,7 @@ La vamos a hacer en un MIRO.
 
 - [x] API Rest funcional [LINK](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league)
      * Se realizaron ajustes según comentarios de entrega pasada 
-- [] Implementación de despliegue en GCP. (Google Cloud Platform) [LINK](link al release)
+- [ ] Implementación de despliegue en GCP. (Google Cloud Platform) [LINK](link al release)
      * Se designaron 6 máquinas virtuales y 1 instancia de Cloud SQL:
        * [api-gateway-instance](https://console.cloud.google.com/compute/instancesDetail/zones/us-east1-b/instances/api-gateway-instance?project=ifpv-drone-racing-league-003)
        * [authenticator-instance](https://console.cloud.google.com/compute/instancesDetail/zones/us-east1-b/instances/authenticator-instance?project=ifpv-drone-racing-league-003)
@@ -63,8 +63,9 @@ La vamos a hacer en un MIRO.
        * [worker](https://console.cloud.google.com/compute/instancesDetail/zones/us-east1-b/instances/worker?project=ifpv-drone-racing-league-003)
        * [ instancia-db](https://console.cloud.google.com/sql/instances/instancia-db/overview?project=ifpv-drone-racing-league-003)
 - [x] Video de presentación (con todos los integrantes). [LINK](https://www.youtube.com/watch?v=VwFvGBcAGjc).
-- [] Documento de la arquitectura. Se deberá entregar un documento E2-Arquitectura-de-la-aplicación. [LINK]()
+- [x] Documento de la arquitectura. Se deberá entregar un documento E2-Arquitectura-de-la-aplicación. [LINK]()
 - [x] Colecciones, documentación y escenarios de pruebas en Postman. [LINK](https://documenter.getpostman.com/view/9218623/2sA3BobXsu).
-- [] Plan de análisis de capacidad. [LINK]()
-
+- [x] Plan de análisis de capacidad.
+  - [Escenario 1](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/wiki/Escenario-1-Semana-2#entorno)
+  - [Escenario 2)(https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/wiki/Escenario-2-Semana-2#entorno)
 
