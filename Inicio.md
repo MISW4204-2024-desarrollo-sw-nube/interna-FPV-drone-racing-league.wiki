@@ -62,8 +62,9 @@ La vamos a hacer en un MIRO.
        * [uploader-instance](https://console.cloud.google.com/compute/instancesDetail/zones/us-east1-b/instances/uploader-instance?project=ifpv-drone-racing-league-003)
        * [worker](https://console.cloud.google.com/compute/instancesDetail/zones/us-east1-b/instances/worker?project=ifpv-drone-racing-league-003)
        * [ instancia-db](https://console.cloud.google.com/sql/instances/instancia-db/overview?project=ifpv-drone-racing-league-003)
+       * [documentación]()
 - [x] Video de presentación (con todos los integrantes). [LINK](https://www.youtube.com/watch?v=VwFvGBcAGjc).
-- [x] Documento de la arquitectura. Se deberá entregar un documento E2-Arquitectura-de-la-aplicación. [LINK]()
+- [  ] Documento de la arquitectura. Se deberá entregar un documento E2-Arquitectura-de-la-aplicación. [LINK]()
 - [x] Colecciones, documentación y escenarios de pruebas en Postman. [LINK](https://documenter.getpostman.com/view/9218623/2sA3BobXsu).
 - [x] Plan de análisis de capacidad.
   - [Escenario 1](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/wiki/Escenario-1-Semana-2#entorno)
