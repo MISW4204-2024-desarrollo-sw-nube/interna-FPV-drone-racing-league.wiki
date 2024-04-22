@@ -62,7 +62,7 @@ La vamos a hacer en un MIRO.
        * [uploader-instance](https://console.cloud.google.com/compute/instancesDetail/zones/us-east1-b/instances/uploader-instance?project=ifpv-drone-racing-league-003)
        * [worker](https://console.cloud.google.com/compute/instancesDetail/zones/us-east1-b/instances/worker?project=ifpv-drone-racing-league-003)
        * [ instancia-db](https://console.cloud.google.com/sql/instances/instancia-db/overview?project=ifpv-drone-racing-league-003)
-- [x] Video de presentación (con todos los integrantes). [LINK](https://www.youtube.com/watch?v=FGLry1fYvh4).
+- [x] Video de presentación (con todos los integrantes). [LINK](https://www.youtube.com/watch?v=VwFvGBcAGjc).
 - [] Documento de la arquitectura. Se deberá entregar un documento E2-Arquitectura-de-la-aplicación. [LINK]()
 - [x] Colecciones, documentación y escenarios de pruebas en Postman. [LINK](https://documenter.getpostman.com/view/9218623/2sA3BobXsu).
 - [] Plan de análisis de capacidad. [LINK]()
