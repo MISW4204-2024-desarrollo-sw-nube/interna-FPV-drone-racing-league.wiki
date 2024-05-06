@@ -246,13 +246,17 @@ Como vemos, la cantidad de usuarios concurrentes parece no afectar la respuesta,
 
 Al revisar los SLAs de Cloud Storage nos damos cuenta que la cantidad de archivos que se pueden subir de manera concurrente puede estar limitándonos. En la [documentación](https://cloud.google.com/storage/quotas) se especifica que se pueden hacer 1000 inserciones por segundo, cuando estas son archivos con nombre distintos, pero cuando los archivos tienen el mismo nombre la inserción de archivos se limita a 1 por segundo. En nuestro caso, puesto que nosotros le agregamos un timestamp que va a hasta los segundos, es posible que varios usuarios concurrentes compartan el mismo timestamp y nombre de archivo. Para solucionar esto se añadieron milisegundos al nombre de las instancias y se corrieron las mismas pruebas anteriores.
 
+Se pueden ver los resultados después de aplicar los cambios (cambiar el nombre de los archivos). Ahora no falla por la conexión con Cloud Storage sino por la capacidad del API misma. La capacidad máxima con una tasa de error relativamente baja es entre 150 y 200 usuarios concurrentes. 
+
+[IteracionExtraEscenario1.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15215499/IteracionExtraEscenario1.zip)
+
 ### Cuellos de botella
 
 1. Guardado de imágenes
     - Pensábamos que subir las imágenes a Cloud Storage podría solucionar nuestros problemas de latencia síncrona en el guardado de archivos, pero esto se empeoró por lo que ahora se hacen llamados a la API de Cloud Storage. 
     - No son sólo los guardados sino las lecturas, pues hemos visto un incremento en el tiempo promedio que le toma a celery terminar una tarea (35s a 100s).
     - Además, el tipo de prueba implica que tenemos un sólo usuario que hace la concurrencia (pues los workers comparten el token). Esto implica que es posible que varios usuarios concurrentes de la prueba suban el mismo archivo. Limitando la calidad de las pruebas.
-2. La manera en que usamos SQLAlchemy lleva a errores 500, pues algunas instancias mantienen más de 5 usuarios concurrentes al tiempo. Esto generaba un error en la API. Se solucionó cambiando la implementación
+2. La manera en que usamos SQLAlchemy lleva a errores 500, pues algunas instancias mantienen más de 5 usuarios concurrentes al tiempo. Esto generaba un error en la API. Se solucionó, en parte, cambiando la implementación de las sesiones, pero vale la pena investigar de manera mas profunda cual debería ser la capacidad de del queue pool de SQLAlchemy. Esta debería estar atada a la cantidad de respuestas que puede tener en simultáneo. 
 3. Capacidad de cpu:
     - Hay máquinas de GCP que tiene mejor balances de CPU/RAM, puede nos sean útiles. 
     - El CPU que usamos sigue siendo altísimo para la cantidad de usuarios concurrentes.
