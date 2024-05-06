@@ -256,5 +256,6 @@ Al revisar los SLAs de Cloud Storage nos damos cuenta que la cantidad de archivo
 3. Capacidad de cpu:
     - Hay máquinas de GCP que tiene mejor balances de CPU/RAM, puede nos sean útiles. 
     - El CPU que usamos sigue siendo altísimo para la cantidad de usuarios concurrentes.
+4. El planteamiento del escenario, pues se corren varios usarios concurrentes pero todos comparten las mismas credenciales. Esto puede estar alejado del mundo real. 
 
 
