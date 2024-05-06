@@ -74,6 +74,11 @@ La vamos a hacer en un MIRO.
 
 ## Entrega 3
 
+[Video](https://www.youtube.com/watch?v=CP3G9ABz7Ec).
+
+Minuto 3 en adelante.
+
+
 - [x] Balanceador de carga para el servicio de subida de archivos.
      * [External Load Balancer](https://console.cloud.google.com/net-services/loadbalancing/details/httpAdvanced/uploader-load-balancer?project=ifpv-drone-racing-league-003)
      * Autoscaling basado en el uso del CPU (60%)
@@ -85,7 +90,7 @@ La vamos a hacer en un MIRO.
      * [ifpv-videos
 ](https://console.cloud.google.com/storage/browser/ifpv-videos;tab=objects?forceOnBucketsSortingFiltering=true&project=ifpv-drone-racing-league-003&prefix=&forceOnObjectsSortingFiltering=false)
      * Modificaciones de web y worker para que use este bucket de cloud.
-- [x] Requerimientos funcionales.
+- [x] Requerimientos funcionales. [Minutos 1-3](https://www.youtube.com/watch?v=CP3G9ABz7Ec)
 - [x] Colecciones, documentación y escenarios de pruebas en Postman. [LINK](https://documenter.getpostman.com/view/9218623/2sA3BobXsu).
 - [x] [Plan de análisis de capacidad](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/wiki/E2-%E2%80%90-Plan-de-An%C3%A1lisis-de-Capacidad). 
   - [Escenario 1](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/wiki/Escenario-1-Semana-5#entorno)
