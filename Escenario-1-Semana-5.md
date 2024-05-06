@@ -149,101 +149,112 @@ init {
   }
 ```
 
-En la segunda iteración se buscó incrementar la cantidad de usuarios concurrentes inicial y la cantidad de usuarios que se aumentan en cada sub-iteración. Se inició con 10, se aumentá de 5 en 5 para llegar alrededor de 110 usuarios concurrentes.
+Se quería probar haciendo cambios para optimizar SQLAlchemy y tuvimos resultados exitosos. Los resultados se pueden ver en este zip.
 
-[escenario1iteracion2.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15053466/escenario1iteracion2.zip)
+[iteracion2Escenario1.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15215184/iteracion2Escenario1.zip)
+
 
 Conclusiones:
 
-1. La cantidad de MS mínimos que esperabamos como criterio de aceptación es muy bajo. En la siguiente imágen se pueden ver los resultados para una candidad baja de usuarios concurrentes.
-  - ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/55a9995c-3764-460c-b4ca-a88a32a1856c)
-2. El 73% de los usuarios que hicieron solicitudes durante este tiempo recibieron respuesta en 1200 segundos o más.
-  - ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/fd7ffc33-cd3a-4e0d-b870-fb915cde7a6d)
-3. La CPU superó la cantidad esperada, 60% de uso, a la mitad de la prueba.
-  - ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/27724c56-ad1c-42e2-85cc-7c652b9d4961)
-  - Esto sucedió cuando se estaban enviando 84 usuarios concurrentes. 
-    - ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/3e32540e-ee72-4440-897f-ae02b4363376)
+1. La cantidad de errores 500 bajó sustancialmente. Pasó del 30% de los llamados a ~5%.
+2. Con 3 instancias somos capaces de soportar alrededor de 125 usuarios concurrentes con 95% de respuestas válidas y alrededor de 10000ms de latencia. 
 
-## Iteración 3 *máximo usuarios concurrentes para tener porcentaje de error =~ 95%*
+Cantidad de instancias al final:
+
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/ee5467f2-a644-43d5-b8ed-1169f5aee119)
+
+Cantidad de CPU promedio:
+
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/28f1381f-9f3a-4d10-adfe-8289e70ea78e)
+
+
+## Iteración 3 *Explorar cantidad máxima de usuarios concurrentes con 3 instancias*
 
 | Usuarios Concurrentes | Incremento | Tiempo por incremento | Cantidad de incrementos |
 | ----------------------| ---------- | --------------------- | ----------------------- |
-| 50 | 10 | 5 | 20 |
+| 125| 25| 10 | 20 |
 
 ```kotlin
 init {
     setUp(
       signupLogin.injectOpen(atOnceUsers(1)),
       processVideo.injectClosed(
-        incrementConcurrentUsers(10)
-          .times(20)
-          .eachLevelLasting(5)
-          .separatedByRampsLasting(2)
-          .startingFrom(50)
+        constantConcurrentUsers(0).during(10),
+        incrementConcurrentUsers(25)
+          .times(11)
+          .eachLevelLasting(10)
+          .separatedByRampsLasting(5)
+          .startingFrom(125)
       )
     ).protocols(httpProtocol)
   }
 ```
 
-Como se ve en el código superior se incrementó sustancialmente la cantidad de usuarios concurrentes y la cantidad de usuarios que se ingresan por iteración. Se inició con 10, se incrementa 20 veces y se llega alrededor de 250 usuarios concurrentes.
+Queremos probar la cantidad de usuarios concurrentes máximo que puede aguantar la aplicación con una cantidad en incremento de usuarios y teniendo 3 instancias al mismo tiempo bajo un balanceador de carga
 
 Pueden ver un ejemplo de los resultados de prueba:
 
 [escenario1iteracion3.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15053506/escenario1iteracion3.zip)
 
 Conclusiones: 
-1. La carga de 250 usuarios, o número cercanos, empieza a tener una tasa de respuestas incorrectas mayor. Cuando los usuarios se acercam a los 250 empiezan a tener errores. 
- - ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/743d1e90-8c41-4313-9e9f-b90af85895ec)
-2. Esto se puede ver reflejado en el uso de CPU por los procesos, pues sobrepasan los límites de las máquinas.  
-![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/934628c5-4139-4268-9aa9-4ee74190708c)
-3. El 92% de las llamadas duran más de 1200ms. Revelando lo difícil que es cumplir el criterio de aceptación de 20ms o menos de tiempo de respuesta.
-4. Los datos se mantienen haciendo varias iteraciones con la misma cantidad de usuarios concurrentes. Más de 250 concurrentes degrada la aplicación.
+1. La carga incremental, de 25 en 25, llegó a su límite alrededor de los 300 usuarios concurrentes. En este caso el uso de CPU subió por encima de 100% y la máquina empezó a declinar peticiones. Hay una correlación con los errores en Gatling y el consumo de CPU del monitoreo de GCP.
+    ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/d73e4545-8ea3-4e84-8f66-d54400cc9bb1)
+    ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/eb7b710f-e3f0-403c-9363-cab58971a7d4)
+2. Hay un porcentaje de respuesta negativa de la máquina estable, indiferente a la cantidad de usuarios concurrentes.
+    ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/d3f9f113-b109-4d9d-b764-99ae22d5475d)
 
-![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/a90c9486-fad4-4950-b947-efdb6924939e)
-
-[escenario1iteracion3-1.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15054098/escenario1iteracion3-1.zip)
+[iteraction3Escenario1.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15215239/iteraction3Escenario1.zip)
 
 ## Conclusiones generales
 
-1. La base de datos no afecta el rendimiento:
-![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/2e82e2ef-b403-4c23-b463-be11b6c9e53a)
-2. Un criterio de aceptación de 20ms es muy bajo y nuestro sistema no lo soporta. Podríamos soportar un tiempo de respuesta de máximo de 2s.
-3. La cantidad máxima de usuarios que podemos soportar manteniendo el criterio de aceptación de 60% de CPU y ram es alrededor de 85 concurrentes.
-  - ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/0254f4d3-e320-4df1-abd2-d63e833962fb)
-4. Para veríficar la hipótesis se corrió el escenario 1 con:
+1. Hay una constante de errores 504 y 503, que pueden estar ligados al balanceador de carga
+2. Tener 3 instancias NO triplicó la cantidad de carga que soporta el servicio, el balanceador garantiza que la mayoría de las peticiones se respondan.
+3. Teníamos un error en la implementación de SQLAlchemy que se evidenció teniendo más carga y mas solicitudes que en las pruebas pasadas.
+4. La aplicación NO es capaz de soportar 300 usuarios concurrentes.
+
+Para veríficar lo último se corrio el escenario 1 con 300, 200 y 125 concurrentes
 ```kotlin
  init {
     setUp(
       signupLogin.injectOpen(atOnceUsers(1)),
       processVideo.injectClosed(
-        rampConcurrentUsers(50).to(85).during(60)
+        constantConcurrentUsers(0).during(20),
+        constantConcurrentUsers(300).during(120),
       )
     ).protocols(httpProtocol)
   }
 
 ```
-Buscando probar que se es capaz de mantener la CPU bajo 60 durante 20s cuando se tiene 75 usuarios concurrentes, iniciando en 50. Se puuede comprobar que estar alrededor de 85(<80) la aplicación se mantiene estable.
 
-- [escenario1iteracion3-2.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15054568/escenario1iteracion3-2.zip)
-- [escenario1iteracion3-3.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15054601/escenario1iteracion3-3.zip)
-- [escenario1iteracion3-4.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15054606/escenario1iteracion3-4.zip)
+300 concurrentes
 
-![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/bfe06e9a-dd9c-4168-ac3c-0a6f47ab3a0c)
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/06f23e77-8d5a-4e6b-bf43-f9deb03b9c6a)
 
-## Conclusiones
+200 concurrentes
 
-1. La cantidad máxima de usuarios concurrentes que mantiene el servicio estable (por lo menos CPU) está alrededor de 75. 
-2. Tener como criterio de aceptación 20ms no es posible dado nuestro caso de uso, puede subir a 1200 o 2000. 
-3. La cantidad máxima de usuarios sin degradar el sistema (95% de respuestas válidas) es 250 concurrentes.
-4. La memoria no es usada por nuestra aplicación.
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/6adbc496-e072-4452-afe1-e5ff1bf66e7f)
+
+125 concurrentes
+
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/efe81a38-db30-40bb-a74d-40436ff18ce0)
+
+Como vemos, la cantidad de usuarios concurrentes parece no afectar la respuesta, siempre hay un pico de errores al principio y después se estabiliza la aplicación. Revisando las respuestas que recibe Gatling, este recibe varias veces lo siguiente:
+
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/5c107290-00d0-4cc4-9813-e3e597b0a3d1)
+
+[iteracionFinalEscenario1.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15215420/iteracionFinalEscenario1.zip)
+
+Al revisar los SLAs de Cloud Storage nos damos cuenta que la cantidad de archivos que se pueden subir de manera concurrente puede estar limitándonos. En la [documentación](https://cloud.google.com/storage/quotas) se especifica que se pueden hacer 1000 inserciones por segundo, cuando estas son archivos con nombre distintos, pero cuando los archivos tienen el mismo nombre la inserción de archivos se limita a 1 por segundo. En nuestro caso, puesto que nosotros le agregamos un timestamp que va a hasta los segundos, es posible que varios usuarios concurrentes compartan el mismo timestamp y nombre de archivo. Para solucionar esto se añadieron milisegundos al nombre de las instancias y se corrieron las mismas pruebas anteriores.
 
 ### Cuellos de botella
 
 1. Guardado de imágenes
-  - Creemos que el gran cuello de botella de la API de flask es guardar archivos de manera síncrona al responder un llamado de un cliente. Guardar un archivo depende del tamaño del mismo y hace que los llamados a la api sean lentos.
-2. Transacciones en la base de datos
-  - Después de guardar un archivo se guarda información en la base de datos, que no es mucha, pero igual es una conexión a un api externa que se hace de manera síncrona.
+  - Pensábamos que subir las imágenes a Cloud Storage podría solucionar nuestros problemas de latencia síncrona en el guardado de archivos, pero esto se empeoró por lo que ahora se hacen llamados a la API de Cloud Storage. 
+  - No son sólo los guardados sino las lecturas, pues hemos visto un incremento en el tiempo promedio que le toma a celery terminar una tarea (35s a 100s).
+  - Además, el tipo de prueba implica que tenemos un sólo usuario que hace la concurrencia (pues los workers comparten el token). Esto implica que es posible que varios usuarios concurrentes de la prueba suban el mismo archivo. Limitando la calidad de las pruebas.
+2. La manera en que usamos SQLAlchemy lleva a errores 500, pues algunas instancias mantienen más de 5 usuarios concurrentes al tiempo. Esto generaba un error en la API. Se solucionó cambiando la implementación
 3. Capacidad de cpu:
   - Hay máquinas de GCP que tiene mejor balances de CPU/RAM, puede nos sean útiles. 
+  - El CPU que usamos sigue siendo altísimo para la cantidad de usuarios concurrentes.
 
 
