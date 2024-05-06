@@ -249,12 +249,12 @@ Al revisar los SLAs de Cloud Storage nos damos cuenta que la cantidad de archivo
 ### Cuellos de botella
 
 1. Guardado de imágenes
-  - Pensábamos que subir las imágenes a Cloud Storage podría solucionar nuestros problemas de latencia síncrona en el guardado de archivos, pero esto se empeoró por lo que ahora se hacen llamados a la API de Cloud Storage. 
-  - No son sólo los guardados sino las lecturas, pues hemos visto un incremento en el tiempo promedio que le toma a celery terminar una tarea (35s a 100s).
-  - Además, el tipo de prueba implica que tenemos un sólo usuario que hace la concurrencia (pues los workers comparten el token). Esto implica que es posible que varios usuarios concurrentes de la prueba suban el mismo archivo. Limitando la calidad de las pruebas.
+    - Pensábamos que subir las imágenes a Cloud Storage podría solucionar nuestros problemas de latencia síncrona en el guardado de archivos, pero esto se empeoró por lo que ahora se hacen llamados a la API de Cloud Storage. 
+    - No son sólo los guardados sino las lecturas, pues hemos visto un incremento en el tiempo promedio que le toma a celery terminar una tarea (35s a 100s).
+    - Además, el tipo de prueba implica que tenemos un sólo usuario que hace la concurrencia (pues los workers comparten el token). Esto implica que es posible que varios usuarios concurrentes de la prueba suban el mismo archivo. Limitando la calidad de las pruebas.
 2. La manera en que usamos SQLAlchemy lleva a errores 500, pues algunas instancias mantienen más de 5 usuarios concurrentes al tiempo. Esto generaba un error en la API. Se solucionó cambiando la implementación
 3. Capacidad de cpu:
-  - Hay máquinas de GCP que tiene mejor balances de CPU/RAM, puede nos sean útiles. 
-  - El CPU que usamos sigue siendo altísimo para la cantidad de usuarios concurrentes.
+    - Hay máquinas de GCP que tiene mejor balances de CPU/RAM, puede nos sean útiles. 
+    - El CPU que usamos sigue siendo altísimo para la cantidad de usuarios concurrentes.
 
 
