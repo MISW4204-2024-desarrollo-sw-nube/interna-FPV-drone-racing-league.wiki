@@ -82,6 +82,8 @@ La vamos a hacer en un MIRO.
        * [Autoscaling](https://console.cloud.google.com/compute/instanceGroups/details/us-east1-b/uploader-mig-updated?project=ifpv-drone-racing-league-003)
        * [http-health-check](https://console.cloud.google.com/compute/healthChecks/details/http-health-check?project=ifpv-drone-racing-league-003)
 - [x] Bucket de cloud storage para almacenar objetos.
+     * [ifpv-videos
+](https://console.cloud.google.com/storage/browser/ifpv-videos;tab=objects?forceOnBucketsSortingFiltering=true&project=ifpv-drone-racing-league-003&prefix=&forceOnObjectsSortingFiltering=false)
      * Modificaciones de web y worker para que use este bucket de cloud.
 - [x] Requerimientos funcionales.
 - [x] Colecciones, documentación y escenarios de pruebas en Postman. [LINK](https://documenter.getpostman.com/view/9218623/2sA3BobXsu).
