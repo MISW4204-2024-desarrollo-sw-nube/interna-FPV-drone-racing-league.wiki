@@ -97,36 +97,39 @@ init {
     setUp(
       signupLogin.injectOpen(atOnceUsers(1)),
       processVideo.injectClosed(
-        incrementConcurrentUsers(2)
+        incrementConcurrentUsers(5)
           .times(10)
-          .eachLevelLasting(5)
+          .eachLevelLasting(25)
           .separatedByRampsLasting(2)
-          .startingFrom(1)
+          .startingFrom(75)
       )
     ).protocols(httpProtocol)
   }
 ```
 
-En el primer caso, como se ve en el snippet de código superior, se modificó el escenario1 para que corriera con 1 usuario concurrente que va aumentando de 2 en dos cada 5 segundos. Esto se hará 10 veces.
+En el primer caso, como se ve en el snippet de código superior, se modificó el escenario1 para que corriera empezando con 75 usuarios concurrentes, incrementando de a 5 y haciendo este incremento 10 veces. Esto lo llevaría a un límite superior de 125 usuarios concurrentes.
 
 Los resultados se pueden explorar en el siguiente zip:
 
-[escenari1iteracion1.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15053437/escenari1iteracion1.zip)
+[iteracion1Escenario1.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15215098/iteracion1Escenario1.zip)
 
-Pero en resumen se puede pensar lo siguiente:
+Conclusiones: 
 
-1. El tiempo de respuesta no puede ser mínimo 20ms, pues en los casos más bajos se demora 700ms.
-  - ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/abb1f62e-8577-4242-930d-9d1729e36cdc)
-2. Hubo un 100% de respuestas válidas con esta cantidad de usuarios.
-3. El cpu no se aumentó con la carga máxima (35 usuarios concurrentes). 
-  - ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/c7c7a0ac-c36a-4110-8e20-5fe207a51dd6)
-4. La memoria no se acercó al 100% (2Gb) estuvo en 86 MiB (4%).
+1. Tenemos un pico de errores al iniciar la aplicación
+2. SQLAlchemy se satura con la cantidad de sesiones activas    
+    ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/e538fa95-36c9-4fa6-82f9-509aa5dda8a8)
+3. El auto escalamiento es difícil de medir con esta prueba pues nuestras máquinas demoran alrededor de 5 minutos en levantarse.
+    1. Esto es debido a la estrategia que implementamos para correrlas, pues corremos docker compose dentro de una máquina virtual. Para esto se podría reestructurar la arquitectura en fin de usar otro tipo de orquestradores de servicios de docker.
+4. Las siguientes iteraciones de la prueba tienen un desempeño mucho mejor.
+    ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/48c66bad-06b8-4bd7-bc91-aecfbf0724ac)
 
-## Iteración 2 *máximo usuarios concurrentes para tener un uso del CPU y/o RAM > 60%*
+
+## Iteración 2 *Misma cantidad de usuarios, pero ajustando SQLAlchemy*
 
 | Usuarios Concurrentes | Incremento | Tiempo por incremento | Cantidad de incrementos |
 | ----------------------| ---------- | --------------------- | ----------------------- |
-| 10 | 5 | 5 | 20 |
+| 75 | 5 | 25 | 10 |
+
 
 ```kotlin
 init {
@@ -134,14 +137,15 @@ init {
       signupLogin.injectOpen(atOnceUsers(1)),
       processVideo.injectClosed(
         incrementConcurrentUsers(5)
-          .times(20)
-          .eachLevelLasting(5)
+          .times(10)
+          .eachLevelLasting(25)
           .separatedByRampsLasting(2)
-          .startingFrom(10)
+          .startingFrom(75)
       )
     ).protocols(httpProtocol)
   }
 ```
+
 En la segunda iteración se buscó incrementar la cantidad de usuarios concurrentes inicial y la cantidad de usuarios que se aumentan en cada sub-iteración. Se inició con 10, se aumentá de 5 en 5 para llegar alrededor de 110 usuarios concurrentes.
 
 [escenario1iteracion2.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15053466/escenario1iteracion2.zip)
