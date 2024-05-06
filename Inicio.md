@@ -75,10 +75,12 @@ La vamos a hacer en un MIRO.
 ## Entrega 3
 
 - [x] Balanceador de carga para el servicio de subida de archivos.
+     * [External Load Balancer](https://console.cloud.google.com/net-services/loadbalancing/details/httpAdvanced/uploader-load-balancer?project=ifpv-drone-racing-league-003)
      * Autoscaling basado en el uso del CPU (60%)
 - [x] Autoscaling 
      * 60% de uso de CPU
-       * PONER LINK AUTOSCALING Y HEALTHCHECK
+       * [Autoscaling](https://console.cloud.google.com/compute/instanceGroups/details/us-east1-b/uploader-mig-updated?project=ifpv-drone-racing-league-003)
+       * [http-health-check](https://console.cloud.google.com/compute/healthChecks/details/http-health-check?project=ifpv-drone-racing-league-003)
 - [x] Bucket de cloud storage para almacenar objetos.
      * Modificaciones de web y worker para que use este bucket de cloud.
 - [x] Requerimientos funcionales.
