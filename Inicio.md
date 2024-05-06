@@ -83,8 +83,8 @@ La vamos a hacer en un MIRO.
      * Modificaciones de web y worker para que use este bucket de cloud.
 - [x] Requerimientos funcionales.
 - [x] Colecciones, documentación y escenarios de pruebas en Postman. [LINK](https://documenter.getpostman.com/view/9218623/2sA3BobXsu).
-- [x] Plan de análisis de capacidad.
-  - [Escenario 1](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/wiki/Escenario-1-Semana-2#entorno)
-  - [Escenario 2](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/wiki/Escenario-2-Semana-2#entorno)
+- [x] [Plan de análisis de capacidad](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/wiki/E2-%E2%80%90-Plan-de-An%C3%A1lisis-de-Capacidad). 
+  - [Escenario 1](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/wiki/Escenario-1-Semana-5#entorno)
+  - [Escenario 2](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/wiki/Escenario-2-Semana-5#entorno)
 
 
