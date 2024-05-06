@@ -79,6 +79,7 @@ La vamos a hacer en un MIRO.
 Minuto 3 en adelante.
 
 
+- [x] Documento. [entrega 3 cloud.pdf](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15215986/entrega.3.cloud.pdf)
 - [x] Balanceador de carga para el servicio de subida de archivos.
      * [External Load Balancer](https://console.cloud.google.com/net-services/loadbalancing/details/httpAdvanced/uploader-load-balancer?project=ifpv-drone-racing-league-003)
      * Autoscaling basado en el uso del CPU (60%)
