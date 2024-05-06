@@ -124,6 +124,7 @@ Conclusiones:
     ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/3a815ad2-2a0c-4452-a5ab-e1c216710c0c)
     ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/48c66bad-06b8-4bd7-bc91-aecfbf0724ac)
 5. El auto escalamiento funciona como se espera.
+    
     ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/b78a4ffa-5cbd-46db-b6a6-a0d0c6f0f734)
 
 ## Iteración 2 *Misma cantidad de usuarios, pero ajustando SQLAlchemy*
