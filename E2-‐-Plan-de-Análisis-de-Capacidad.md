@@ -27,14 +27,14 @@ Bajo alta cantidad de usuarios haciendo peticiones de procesamientos de videos:
 
 ## Restricciones
 
-- Se corren todos los contenedores sobre una misma máquina. Esto puede hacer que varios contenedores compitan por recursos. 
+- Se corren los contenedores sobre máquinas diferentes. Esto puede hacer incrementar la latencia y el tráfico de la red entre las mismas. 
 - Tecnologías:
   - Contenedores docker basados en linux
   - Python 3.8
   - Celery
   - Redis
   - PostgreSQL
-  - Load Balancer de GCP
+  - Load Balancer de GCP con Autoscaling
 
 Las configuraciones o capacidades de cada tecnología restringen la capacidad de procesamiento de la aplicación.
 
@@ -60,57 +60,10 @@ Determinar numero de usuarios concurrentes que la aplicación soporta sin degrad
 
 ### Diagrama de despliegue adaptado
 
-![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/7afca516-a6a6-4b57-8293-98c87c4edaee)
+<img width="1026" alt="image" src="https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/142267769/619021d8-89f3-4d34-8815-e22642ec348e">
+
 
 ## [Escenario 2](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/wiki/Escenario-2-Semana-5)
 
-Asegurar que el tiempo promedio de procesamiento de un video sea aceptable, es decir, que esté entre 6 y 45 segundos.
-
-### Métricas
-
-- Tiempo de procesamiento de video (Celery)
-- Cantidad de memoria siendo usada
-- Cantidad de CPU siendo usado
-- Porcentaje de respuestas válidas (no 500)
-
-### Diagrama de componentes adaptado
-
-![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/57eaa473-668c-43e4-ae2b-bb771b15d411)
-
-# ¿Cuáles son los parámetros de configuración?
-
-- El sistema debe estar desplegado de manera reciente.
-- Todos los contenedores deben estar sanos.
-- Las herramientas (APM) para tomar mediciones sobre la aplicación están configuradas y funcionando correctamente.
-- Las herramientas para hacer las pruebas de carga sobre la aplicación están configuradas correctamente.
-- Los instance groups no deben tener carga
-- Las instancias están saludables
-
-# Escenarios clave
-
-- [escenario capa web](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/wiki/Escenario-1-Semana-5)
-- [escenario procesamiento por lotes](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/wiki/Escenario-2-Semana-5)
-
-# Herramientas
-
-Se usará una máquina local que es capaz de correr Gatling
-
-Sus características son:
-
-- AMD Ryzen 7 5800X 8-Core 
-- 32 GiB de memoria
-- 2TB disco de estado solido
-
-Herramienta: 
-
-Pruebas de carga: 
-- [Gatling vs JMeter](https://www.bing.com/search?q=What+is+the+Microsoft+Copilot%3F&qs=ds&showconv=1&filters=wholepagesharingscenario%3A%22Conversation%22&shareId=57e19442-1665-47c7-958e-5e5c81bedc60&shtc=0&shsc=Codex_ConversationMode&form=EX0050&shid=e533c471-4900-49d9-9a57-86307286c91f&shtp=GetUrl&shtk=am1ldGVyIG9yIGdhdGxpbmc%3D&shdk=SGVyZSdzIGFuIGFuc3dlciBJIGdvdCB1c2luZyBNaWNyb3NvZnQgQ29waWxvdCwgdGhlIHdvcmxkJ3MgZmlyc3QgQUktcG93ZXJlZCBhbnN3ZXIgZW5naW5lLiBTZWxlY3QgdG8gc2VlIHRoZSBmdWxsIGFuc3dlciBvciB0cnkgaXQgeW91cnNlbGYuIA%3D%3D&shhk=YlzLd2FQl4bDNtXxrHciwDCPglk9oamsmV2ZVY9%2FJ24%3D&shth=OBFB.73FF6ADE8CC93B6ED1EDA1CE557E2E09)
-- Gatling
-
-APM:
-
- - [Prometheus + Grafana (servicios)](https://dev.to/ablx/monitoring-setup-with-docker-compose-part-2-grafana-385b)
- - [Celery Monitoring](https://docs.celeryq.dev/en/stable/userguide/monitoring.html#workers)
- - Cloud Monitoring
-
-Se configurará Gatling como se require en ambos escenarios, pero desde una aplicación de Kotlin compilada con gradle como manejador de versiones. Un ejemplo [acá](https://github.com/gatling/gatling-gradle-plugin-demo-kotlin). Se puede probar de manera local que las pruebas estén funcionando de manera correcta, pero las iteraciones se harán desde la instancia de ec2.
+### Disclaimer
+Debido a los cambios realizados al proyecto que incluyen el escalamiento horizontal de la capa web. Se decidió que este escenario no generaría  algún valor en las métricas pues no se realizó ningún cambio o mejora al procesamiento del mismo con respecto a la entrega anterior.
