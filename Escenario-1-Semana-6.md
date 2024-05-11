@@ -73,6 +73,9 @@ Las pruebas se dispararán a las máquinas virtuales que están montadas en GCP.
 - Instance Group de workers
 - Cloud Pub/Sub
 
+Las máquinas que estamos usando ahora son para el instancgroup de la API, e2-micro, es decir que tienen hasta 1VCPU y 1GB de RAM.
+Esto lo hicimos para economizar nuestros créditos de GCP puesto que ya se nos han acabado.
+
 Esto se hará desde el computador local de el tester que es capaz de correr y configurar [gatling](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/blob/develop/load-tests/src/gatling/kotlin/cloud/Escenario1Simulation.kt).
 
 # Resultados
@@ -126,11 +129,27 @@ Conclusiones:
 7. Hay una descarga desigual de carga, us-west-1 recibe el doble que us-east-1.
     ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/c9709131-c95d-485d-b5c2-89196ce504cb)
 
+Logs Load Balancer:
+
+En la siguiente imagen podemos ver algunos de los logs que tenemos sobre errores en el balanceador de carga
+
+### Failed to connect to backend
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/e9149f90-70d7-43ee-a681-d67bafe7b3a8)
+### Client timed out
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/6c95629b-fe25-4375-aae0-0294680d193a)
+### Response sent by backend
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/00acecd1-943c-4644-b4fb-c40c72f5ef86)
 
 
 [escenario1Iteracion1.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15284396/escenario1Iteracion1.zip)
 
-## Iteración 2 *Misma cantidad de usuarios, pero ajustando SQLAlchemy*
+## Iteración 2 *Misma cantidad de usuarios pero con ajustes del balanceador de carga*
+
+Ajustes del balanceador: 
+
+1. Repartir carga por cantidad de solicitudes
+2. Aumentar el tiempo para un timeout
+3. Cambiar la manera en que se reparte la carga en los backends
 
 | Usuarios Concurrentes | Incremento | Tiempo por incremento | Cantidad de incrementos |
 | ----------------------| ---------- | --------------------- | ----------------------- |
@@ -142,6 +161,7 @@ init {
     setUp(
       signupLogin.injectOpen(atOnceUsers(1)),
       processVideo.injectClosed(
+        constantConcurrentUsers(0).during(10),
         incrementConcurrentUsers(5)
           .times(10)
           .eachLevelLasting(25)
@@ -152,23 +172,26 @@ init {
   }
 ```
 
-Se quería probar haciendo cambios para optimizar SQLAlchemy y tuvimos resultados exitosos. Los resultados se pueden ver en este zip.
+Resultados:
 
-[iteracion2Escenario1.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15215184/iteracion2Escenario1.zip)
-
+[escenario1Iteracion2.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15284505/escenario1Iteracion2.zip)
 
 Conclusiones:
 
-1. La cantidad de errores 500 bajó sustancialmente. Pasó del 30% de los llamados a ~5%.
-2. Con 3 instancias somos capaces de soportar alrededor de 125 usuarios concurrentes con 95% de respuestas válidas y alrededor de 10000ms de latencia. 
+1. La cantidad de erores aumentó
+2. La latencia de las respuestas disminuyó bastante, de un promedio de 30s a <6s. Esto puede relejar una configuración de timeouts.
+3. La distribución de carga de los balanceadores no es homogenea. Las instancias de la zona us-west-1 reciben menos carga y no tienen necesidad de escalar
+4. El tiempo que se demora el servicio en responder en us-east-1 vs us-west-1 es alto. En el primero dura alrededor de 1s, mientras que en el segundo dura alrededor de 3s.
 
-Cantidad de instancias al final:
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/aa9f4501-2a94-4cbc-b73f-871af3e76c96)
 
-![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/ee5467f2-a644-43d5-b8ed-1169f5aee119)
+Instancias us-west-1
 
-Cantidad de CPU promedio:
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/5e89cf51-2987-4245-a12a-374cea742fc4)
 
-![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/28f1381f-9f3a-4d10-adfe-8289e70ea78e)
+Instancias us-east-1 
+
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/f551eda3-3436-4a4d-a9cf-a62bbb95b86b)
 
 
 ## Iteración 3 *Explorar cantidad máxima de usuarios concurrentes con 3 instancias*
@@ -193,65 +216,55 @@ init {
   }
 ```
 
-Queremos probar la cantidad de usuarios concurrentes máximo que puede aguantar la aplicación con una cantidad en incremento de usuarios y teniendo 3 instancias al mismo tiempo bajo un balanceador de carga
+Con una carga tan alta como la anterior se logró hacer que las instancias de us-west-1 escalaran, puesto que el balanceador al tener tanta carga se vio forzado a repartirla mas equitativamente hacia ambos instance groups.
 
-Pueden ver un ejemplo de los resultados de prueba:
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/6a4f7b22-f6d3-4fb2-836d-760fdcb68ad8)
 
-[escenario1iteracion3.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15053506/escenario1iteracion3.zip)
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/92e0a94e-492d-4e34-94dc-6c62cee2f672)
+
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/3ba1a84f-1296-4dc5-a812-894f662731ac)
+
 
 Conclusiones: 
-1. La carga incremental, de 25 en 25, llegó a su límite alrededor de los 300 usuarios concurrentes. En este caso el uso de CPU subió por encima de 100% y la máquina empezó a declinar peticiones. Hay una correlación con los errores en Gatling y el consumo de CPU del monitoreo de GCP.
-    ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/d73e4545-8ea3-4e84-8f66-d54400cc9bb1)
-    ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/eb7b710f-e3f0-403c-9363-cab58971a7d4)
-2. Hay un porcentaje de respuesta negativa de la máquina estable, indiferente a la cantidad de usuarios concurrentes.
-    ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/d3f9f113-b109-4d9d-b764-99ae22d5475d)
+Ha disminuido sustancialmente la cantidad de usuarios concurrentes que se soportan en la aplicación. Esto se puede explicar con los cambios que se hicieron a nuestras instancias, ya que ahora usamos e2-micro.
 
-[iteraction3Escenario1.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15215239/iteraction3Escenario1.zip)
+[escenario1Iteracion3.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15284506/escenario1Iteracion3.zip)
 
 ## Conclusiones generales
 
-1. Hay una constante de errores 504 y 503, que pueden estar ligados al balanceador de carga
-2. Tener 3 instancias NO triplicó la cantidad de carga que soporta el servicio, el balanceador garantiza que la mayoría de las peticiones se respondan.
-3. Teníamos un error en la implementación de SQLAlchemy que se evidenció teniendo más carga y mas solicitudes que en las pruebas pasadas.
-4. La aplicación NO es capaz de soportar 300 usuarios concurrentes.
+1. Han bajado los errores del servicio sustancialmente
+2. La aplicación es capaz de soportar una fracción de la carga anterior, pues se le recortaron los recursos sustancialmente.
+3. El balanceador de carga tiene dificultad repartiendo la carga de manera equitativa entre regiones pues una está mucho más lejos que la otra y añade una latencia sustancial.
 
-Para veríficar lo último se corrio el escenario 1 con 300, 200 y 125 concurrentes
+Para verificar la carga mínima corrimos la siguiente prueba:
+
 ```kotlin
- init {
     setUp(
       signupLogin.injectOpen(atOnceUsers(1)),
       processVideo.injectClosed(
-        constantConcurrentUsers(0).during(20),
-        constantConcurrentUsers(300).during(120),
+        constantConcurrentUsers(0).during(10),
+        incrementConcurrentUsers(5)
+          .times(20)
+          .eachLevelLasting(5)
+          .separatedByRampsLasting(5)
+          .startingFrom(5)
       )
     ).protocols(httpProtocol)
-  }
-
 ```
 
-300 concurrentes
+60 usuarios concurrentes
 
-![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/06f23e77-8d5a-4e6b-bf43-f9deb03b9c6a)
 
-200 concurrentes
-
-![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/6adbc496-e072-4452-afe1-e5ff1bf66e7f)
-
-125 concurrentes
-
-![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/efe81a38-db30-40bb-a74d-40436ff18ce0)
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/59756d23-ded6-4d03-b55b-dceb8d63ce5a)
 
 Como vemos, la cantidad de usuarios concurrentes parece no afectar la respuesta, siempre hay un pico de errores al principio y después se estabiliza la aplicación. Revisando las respuestas que recibe Gatling, este recibe varias veces lo siguiente:
 
-![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/5c107290-00d0-4cc4-9813-e3e597b0a3d1)
+[escenario1IteracionFinal.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15284518/escenario1IteracionFinal.zip)
 
-[iteracionFinalEscenario1.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15215420/iteracionFinalEscenario1.zip)
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/e62a89f5-4aa1-413a-be4d-5265763189f6)
 
-Al revisar los SLAs de Cloud Storage nos damos cuenta que la cantidad de archivos que se pueden subir de manera concurrente puede estar limitándonos. En la [documentación](https://cloud.google.com/storage/quotas) se especifica que se pueden hacer 1000 inserciones por segundo, cuando estas son archivos con nombre distintos, pero cuando los archivos tienen el mismo nombre la inserción de archivos se limita a 1 por segundo. En nuestro caso, puesto que nosotros le agregamos un timestamp que va a hasta los segundos, es posible que varios usuarios concurrentes compartan el mismo timestamp y nombre de archivo. Para solucionar esto se añadieron milisegundos al nombre de las instancias y se corrieron las mismas pruebas anteriores.
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/9ded4525-2651-48f8-a374-72b40ded9b21)
 
-Se pueden ver los resultados después de aplicar los cambios (cambiar el nombre de los archivos). Ahora no falla por la conexión con Cloud Storage sino por la capacidad del API misma. La capacidad máxima con una tasa de error relativamente baja es entre 150 y 200 usuarios concurrentes. 
-
-[IteracionExtraEscenario1.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15215499/IteracionExtraEscenario1.zip)
 
 ### Cuellos de botella
 
@@ -259,10 +272,8 @@ Se pueden ver los resultados después de aplicar los cambios (cambiar el nombre 
     - Pensábamos que subir las imágenes a Cloud Storage podría solucionar nuestros problemas de latencia síncrona en el guardado de archivos, pero esto se empeoró por lo que ahora se hacen llamados a la API de Cloud Storage. 
     - No son sólo los guardados sino las lecturas, pues hemos visto un incremento en el tiempo promedio que le toma a celery terminar una tarea (35s a 100s).
     - Además, el tipo de prueba implica que tenemos un sólo usuario que hace la concurrencia (pues los workers comparten el token). Esto implica que es posible que varios usuarios concurrentes de la prueba suban el mismo archivo. Limitando la calidad de las pruebas.
-2. La manera en que usamos SQLAlchemy lleva a errores 500, pues algunas instancias mantienen más de 5 usuarios concurrentes al tiempo. Esto generaba un error en la API. Se solucionó, en parte, cambiando la implementación de las sesiones, pero vale la pena investigar de manera mas profunda cual debería ser la capacidad de del queue pool de SQLAlchemy. Esta debería estar atada a la cantidad de respuestas que puede tener en simultáneo. 
 3. Capacidad de cpu:
     - Hay máquinas de GCP que tiene mejor balances de CPU/RAM, puede nos sean útiles. 
-    - El CPU que usamos sigue siendo altísimo para la cantidad de usuarios concurrentes.
-4. El planteamiento del escenario, pues se corren varios usarios concurrentes pero todos comparten las mismas credenciales. Esto puede estar alejado del mundo real. 
+    - Bajar el CPU para ahorrar nuestros créditos de GCP redujo la capacidad de procesamiento de nuestra aplicación.
 
 
