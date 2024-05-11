@@ -70,7 +70,8 @@ Las pruebas se dispararán a las máquinas virtuales que están montadas en GCP.
 
 - Instance Group de la API con autoscaling
 - VM de Autenticador 
-- VM de worker de celery
+- Instance Group de workers
+- Cloud Pub/Sub
 
 Esto se hará desde el computador local de el tester que es capaz de correr y configurar [gatling](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/blob/develop/load-tests/src/gatling/kotlin/cloud/Escenario1Simulation.kt).
 
@@ -91,12 +92,12 @@ Las pruebas se hicieron con Gatling desde una máquina local. [código](https://
 | ----------------------| ---------- | --------------------- | ----------------------- |
 | 75 | 5 | 25 | 10 |
 
-
 ```kotlin
 init {
     setUp(
       signupLogin.injectOpen(atOnceUsers(1)),
       processVideo.injectClosed(
+        constantConcurrentUsers(0).during(10),
         incrementConcurrentUsers(5)
           .times(10)
           .eachLevelLasting(25)
@@ -111,21 +112,23 @@ En el primer caso, como se ve en el snippet de código superior, se modificó el
 
 Los resultados se pueden explorar en el siguiente zip:
 
-[iteracion1Escenario1.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15215098/iteracion1Escenario1.zip)
+[escenario1Iteracion1.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15284377/escenario1Iteracion1.zip)
 
 Conclusiones: 
 
-1. Tenemos un pico de errores al iniciar la aplicación
-2. SQLAlchemy se satura con la cantidad de sesiones activas    
-    ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/e538fa95-36c9-4fa6-82f9-509aa5dda8a8)
-3. El auto escalamiento es difícil de medir con esta prueba pues nuestras máquinas demoran alrededor de 5 minutos en levantarse.
-    1. Esto es debido a la estrategia que implementamos para correrlas, pues corremos docker compose dentro de una máquina virtual. Para esto se podría reestructurar la arquitectura en fin de usar otro tipo de orquestradores de servicios de docker.
-4. La primera iteración de la prueba tiene un mal desempeño por lo visto en el punto anterior. Las siguientes iteraciones de la prueba tienen un desempeño mucho mejor.
-    ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/3a815ad2-2a0c-4452-a5ab-e1c216710c0c)
-    ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/48c66bad-06b8-4bd7-bc91-aecfbf0724ac)
+1. Tenemos un pico de respuestas rápidas al iniciar la aplicación. 
+    ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/9f5ca8dd-5aec-491e-8233-3318b910f06a)
+2. El autoescalamiento funciona mucho mejor pues se demora menos en escalar.
+    1. Ahora usamos imágenes de máquinas de GCP que tienen todas las imágenes de Docker compiladas, haciendo que la ejecución sea rapidísima. 
 5. El auto escalamiento funciona como se espera.
-    
     ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/b78a4ffa-5cbd-46db-b6a6-a0d0c6f0f734)
+6. Hay un mejor desempeño, en tiempo de respuesta pero tenemos respuestas muy demoradas y bastantes errores 504. Deben ser del balanceador de carga.
+7. Hay una descarga desigual de carga, us-west-1 recibe el doble que us-east-1.
+    ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/c9709131-c95d-485d-b5c2-89196ce504cb)
+
+
+
+[escenario1Iteracion1.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15284396/escenario1Iteracion1.zip)
 
 ## Iteración 2 *Misma cantidad de usuarios, pero ajustando SQLAlchemy*
 
