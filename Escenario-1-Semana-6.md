@@ -5,7 +5,7 @@ Determinar numero de usuarios concurrentes que la aplicación soporta sin degrad
 # Objetivos específicos
 
 * Determinar cantidad de usuarios concurrentes cuyo porcentaje de respuestas validas (respuestas del servidor con status 201) retornadas por el endpoint de carga de videos sea del 95% como mínimo.
-* Determinar la cantidad de usuarios para que la latencia del servicio no supere 5000 ms.
+* Determinar la cantidad de usuarios para que la latencia del servicio no supere 10000 ms.
 
 # Descripción general
 Implementar pruebas de rendimiento que permitan evaluar y determinar las capacidades y limitaciones en los tiempos de respuestas (latencia) y capacidad de procesamiento de un Rest API para el procesamiento asíncrono o en batch de archivos de videos. 
