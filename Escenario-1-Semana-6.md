@@ -53,7 +53,6 @@ APM:
 # Métricas
 
 - Tiempo promedio de respuesta
-- Cantidad de memoria siendo usada
 - Cantidad de CPU siendo usado
 - Porcentaje de respuestas válidas (no 500)
 - Cantidad de usuarios concurrentes
