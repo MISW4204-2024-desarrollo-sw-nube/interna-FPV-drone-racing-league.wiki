@@ -100,7 +100,7 @@ Minuto 3 en adelante.
 
 ## Entrega 4
 
-[Video](https://www.youtube.com/watch?v=CP3G9ABz7Ec).
+[Video](https://www.youtube.com/watch?v=5x68zEnIlOE).
 
 Minuto 3 en adelante.
 
