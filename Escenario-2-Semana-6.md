@@ -195,24 +195,22 @@ init {
 
 | Usuarios Concurrentes Iniciales | Usuarios concurrentes máximos| Tiempo para incrementar | 
 | ----------------------| ---------- | --------------------- |
-| 1 cada 60 segundos | 1 cada 30 segundos | 3 minutos |
+| 1 cada 120 segundos | 1 cada 60 segundos | 3 minutos |
 
-1. Se encolaron, pero la primera tarea en terminar duró 230 segundos en terminar.
-  - ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/28220e45-f262-4eb6-b49c-6454ad8236ce)
-2. Para evitar encolamiento, y que las tareas no se demoren para los usuarios es importante que, si son tareas largas, no haya mas de una cada 240 segundos0
+1. Cuando una instancia del worker recibe más de dos solicitudes simultáneas se crashea. En este caso sucedió sólo para uno de los workers.
+  - ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/4a86141d-0e87-4be0-b628-679dae5f43af)
+2. El tiempo promedio de procesamiento son 4 minutos. Esto debido a que varios no fueron capaces de terminar y los que si duraron entre 3 y 5 minutos.
 
-[escenario2iteracion2.1.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15055523/escenario2iteracion2.1.zip)
-
+[escenario2Iteracion4.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15284725/escenario2Iteracion4.zip)
 
 ## Conclusiones
 
 Sin bajar la calidad del servicio.
 
-1. El sistema, en su estado actual, soporta 2 tareas de encolamiento por minuto para tareas cortas.
-2. El sistema soporta 1 tarea de encolamiento cada 5 minutos~ para tareas largas.
+1. El sistema, en su estado actual, soporta 6 tareas de encolamiento por minuto para tareas cortas.
+2. El sistema soporta 3 tarea de encolamiento cada 5 minutos~ para tareas largas.
 
 ### Cuellos de botella
 
-1. Tener un sólo worker de celery limita la capacidad de carga que se puede soportar. Podríamos tener workers para tareas pequeñas y para tareas grandes.
-2. La capacidad de procesamiento de la máquina que corre el worker también limita las capacidades de procesamiento en paralelo de celery, pues si hay dos cores celery puede usarlos para procesar dos tareas.
+1. No tener un servicio de encolamiento que además de encolar balancee la carga para que los workers no procesen más de un video a la vez.
 3. La librería que estamos usando puede estar haciendo procesamiento extra. Podemos usar FFMPEG (que es lo que usa moviepy por debajo).
