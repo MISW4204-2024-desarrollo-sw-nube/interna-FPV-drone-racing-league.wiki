@@ -108,7 +108,7 @@ Minuto 3 en adelante.
 - [x] Balanceador de carga para el servicio de worker con autoescalamiento.
      * [Internal Load Balancer](https://console.cloud.google.com/compute/instanceGroups/details/us-west3-a/subscriber-worker-west-group?project=ifpv-drone-racing-league-003&hl=en)
      * Autoscaling basado en el uso del CPU (60%)
-     * [Worker instance gorup](https://console.cloud.google.com/storage/browser/ifpv-videos;tab=objects?forceOnBucketsSortingFiltering=true&project=ifpv-drone-racing-league-003&prefix=&forceOnObjectsSortingFiltering=false)
+     * [Worker instance group](https://console.cloud.google.com/storage/browser/ifpv-videos;tab=objects?forceOnBucketsSortingFiltering=true&project=ifpv-drone-racing-league-003&prefix=&forceOnObjectsSortingFiltering=false)
 - [x] Requerimientos funcionales. 
 - [x] Colecciones, documentación y escenarios de pruebas en Postman. [LINK](https://documenter.getpostman.com/view/9218623/2sA3BobXsu).
 - [x] [Plan de análisis de capacidad](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/wiki/E3-%E2%80%90-Plan-de-An%C3%A1lisis-de-Capacidad). 
