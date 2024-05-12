@@ -17,6 +17,16 @@ Hacer pruebas de carga, con un video corto, donde la cantidad de usuarios va inc
 
 Pruebas de carga: Con una carga inicial baja (1 video en 10 segundos), pero que va aumentando hasta 10 videos por segundo.
 
+# Entorno
+
+Las pruebas se dispararán a las máquinas virtuales que están montadas en GCP. Las máquinas requeridas son:
+
+- Instance Group de la API con autoscaling (1VCPU y 1Gb RAM)
+- VM de Autenticador 
+- Instance Group de workers (2VCUP y 2Gb Ram)
+- Cloud Pub/Sub
+
+
 # Criterios de aceptación
 
 - tiempo promedio de procesamiento de un video: 5 minutos
@@ -53,8 +63,7 @@ APM:
 
 # Métricas
 
-- Tiempo de procesamiento de video (Celery)
-- Cantidad de memoria siendo usada
+- Tiempo de procesamiento de video (calculado con la base de datos)
 - Cantidad de CPU siendo usado
 - Porcentaje de respuestas válidas (no 500)
 - Cantidad de usuarios concurrentes
@@ -80,16 +89,7 @@ Antes de hacer las pruebas por escenarios, nos parece valioso hacer un análisis
 
 A su vez, esta cola parece que no afecta la velocidad de procesamiento, cuando se pasa cierto número de solicitudes encoladas. Por eso mismo vemos que la gráfica de tiempo de procesamiento (de la tarea reportada en ese intervalo de tiempo) se comporta de manera logarítmica. 
 
-Para cada iteración se ejecutaron los siguientes comandos en la máquina virtual del worker:
-
-```bash
-sudo docker compose stop celery
-sudo docker compose stop broker
-sudo docker compose rm celery
-sudo docker compose rm broker
-sudo docker compose rm celery-exporter
-
-```
+Para cada iteración se reiniciaron los instance-groups del broker.
 
 ## Archivos pequeños
 
@@ -107,35 +107,45 @@ init {
   }
 ```
 
-
 | Usuarios Concurrentes Iniciales | Usuarios concurrentes máximos| Tiempo para incrementar | 
 | ----------------------| ---------- | --------------------- |
 | 1 cada 10 segundos | 10 | 3 minutos |
 
 [escenario2iteracion1.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15055192/escenario2iteracion1.zip)
 
-1. El sistema empieza a encolar aun cuando se envía 1 proceso cada 10 segundos. Esto puede ser porque el tiempo que requiere para procesar un video es mayor a 10 segundos, lo que empieza a hacer una bola de nieve de encolamiento.
-
-![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/be42c9fa-d3b4-48b0-a8b7-fbd358cc6ad4)
+1. El sistema empieza a escalar al empezar a procesar un sólo video, puesto que las políticas de autoescalamiento están relacionadas al uso de CPU y procesar un video consume hasta el 80% del CPU.
+2. El sistema falla al recibir más de 5 solicitudes por segundos, el servidor de flask que tiene el procesador de archivos crashea y no es capaz de procesar ningún video.  
+      ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/0a3333bc-8944-4117-9b72-ef9952502556)  
+      ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/ed0e7e93-7e16-486b-984a-02c8781b3b34)
+3. El autoescalamiento es instantaneo
+     ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/424de6b9-8df5-46b9-93ed-b26b9ebc01bd)
 
 
 ### Iteración 2: *cual es el tiempo mínimo de procesamiento que mantiene los workers estables*
 
+```kotlin
+init {
+    setUp(
+      signupLogin.injectOpen(atOnceUsers(1)),
+      processVideo.injectOpen(
+        rampUsersPerSec(1/30.0).to(1).during(180)
+      )
+    ).protocols(httpProtocol)
+  }
+```
 
 | Usuarios Concurrentes Iniciales | Usuarios concurrentes máximos| Tiempo para incrementar | 
 | ----------------------| ---------- | --------------------- |
-| 1 cada 30 segundos | 1 cada 10 segundos | 2 minutos |
+| 1 cada 30 segundos | 1 por segundos | 3 minutos |
 
-[escenario2iteracion2.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15055227/escenario2iteracion2.zip)
+[esscenario2Iteracion2.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15284652/esscenario2Iteracion2.zip)
 
-1. Las tareas tiene un tiempo relativamente constante. Todavía hay un leve encolamiento que aumenta la métrica de tiempo promedio por tarea
-2. El tiempo promedio por tarea está alrededor de 40s
+En este caso pasa lo mismo que en lo anterior, las instancias de los workers intentan procesar varios videos a la vez y terminan crasheando. El instance group los reinicia de manera automática. 
 
-![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/3067b07d-21f8-4cd3-9fb0-49210b8ea9f9)
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/ffe6e3b5-ae2e-4752-8a4e-a1b8e9daecc1)
+
 
 ### Iteración 3: *cómo evito encolar*
-
-Para entender la capacidad de archivos pequeños que se pueden corren por unidad de tiempo es importante saber cual es el tiempo promedio que se demora un broker, con dos procesadores, en procesar un archivo de video. Esto lo podemos ver si la gráfica de las anteriores secciones es plana, en vez de logarítimo. Para esto se decidió inyectar una cantidad muy baja de usuarios, 1 cada 60 segundos que va aumentando hasta 1 cada 30 segundos. El objetivo es ver si la capacidad de celery de procesar un video está en este intervalo de tiempo.
 
 ```kotlin
 init {
@@ -148,17 +158,21 @@ init {
   }
 ```
 
-
 | Usuarios Concurrentes Iniciales | Usuarios concurrentes máximos| Tiempo para incrementar | 
 | ----------------------| ---------- | --------------------- |
 | 1 cada 60 segundos | 1 cada 30 segundos | 3 minutos |
-  
-[escenario2iteracion3.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15055315/escenario2iteracion3.zip)
-![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/dfe8734e-47f8-4ed7-9658-e7ff3a408072)
 
-1. La cantidad máxima de tareas por minuto son 2. 
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/0828cde6-af41-4be5-91f5-53d4bb678f33)
+  
+[escenario2Iteracion3.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15284666/escenario2Iteracion3.zip)
+
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/0233d06f-51f6-4342-90c3-ad348fced7fa)
+
+
+1. La cantidad máxima de tareas por minuto son 6. Esto depende del momento donde se envíen
 2. El promedio de tiempo que toma una tarea en procesar por cada archivo de video (pequeño) es de 30 segundos.
-3. No hubo encolamiento, la gráfica se mantuvo estable.
+3. No hubo encolamiento pues el tiempo de procesamiento se mantuvo estable.
+4. El tiempo promedio de procesamiento fue de 50 segundos por video.
 
 ## Archivos grandes
 
