@@ -81,16 +81,6 @@ No se va a medir:
 
 Las pruebas se dispararán a las máquinas virtuales que están montadas en GCP. Esto se hará desde el computador local de el tester que es capaz de correr y configurar [gatling](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/blob/develop/load-tests/src/gatling/kotlin/cloud/Escenario1Simulation.kt).
 
-# Resultados
-
-Antes de hacer las pruebas por escenarios, nos parece valioso hacer un análisis de los resultados obtenidos haciendo las pruebas al escenario 1. Primero, los archivos con los que se hicieron las pruebas de carga eran del mismo tamaño y longitud (3Mb y 20s). Segundo, la cantidad de carga que se ingresa al sistema parece no afectar la velocidad de procesamiento de celery. Ahora mismo, y como se verá en la siguiente imágen, hay una cola con 15,000 llamados de procesamiento.
-
-![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/7d806d5a-444d-464d-9305-73c583ab6db0)
-
-A su vez, esta cola parece que no afecta la velocidad de procesamiento, cuando se pasa cierto número de solicitudes encoladas. Por eso mismo vemos que la gráfica de tiempo de procesamiento (de la tarea reportada en ese intervalo de tiempo) se comporta de manera logarítmica. 
-
-Para cada iteración se reiniciaron los instance-groups del broker.
-
 ## Archivos pequeños
 
 ### Iteración 1 *tiempo promedio de procesamiento dado 1 usuario cada 10 segundos hasta 10 usuarios por segundo*
