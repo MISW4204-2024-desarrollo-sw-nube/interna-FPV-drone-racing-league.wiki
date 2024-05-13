@@ -100,9 +100,9 @@ Minuto 3 en adelante.
 
 ## Entrega 4
 
-[Video](https://www.youtube.com/watch?v=5x68zEnIlOE).
+[Release](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/releases/tag/v4.0)
 
-Minuto 3 en adelante.
+[Video](https://www.youtube.com/watch?v=5x68zEnIlOE).
 
 - [x] Documento. [E4 Application Architecture (2).pdf](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15284804/E4.Application.Architecture.2.pdf)
 - [x] Balanceador de carga para el servicio de worker con autoescalamiento.
