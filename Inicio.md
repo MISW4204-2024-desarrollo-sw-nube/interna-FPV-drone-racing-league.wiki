@@ -121,7 +121,7 @@ Minuto 3 en adelante.
 
 [Release](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/releases/tag/v5.0)
 
-[Video](https://www.youtube.com/watch?v=5x68zEnIlOE).
+[Video](https://www.youtube.com/watch?v=K34jm8tSfx4).
 
 - [x] Documento. [E8- Arquitectura de la aplicación.pdf](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15449164/E8-.Arquitectura.de.la.aplicacion.pdf)
 - [x] Cloud Run
