@@ -123,9 +123,7 @@ Minuto 3 en adelante.
 
 [Video](https://www.youtube.com/watch?v=5x68zEnIlOE).
 
-- [x] Documento. [E5 Application Architecture.pdf](
-[E5- Arquitectura de la aplicación.pdf](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15448387/E5-.Arquitectura.de.la.aplicacion.pdf)
-)
+- [x] Documento. [E5- Arquitectura de la aplicación.pdf](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15448387/E5-.Arquitectura.de.la.aplicacion.pdf)
 - [x] Balanceador de carga para el servicio de worker con autoescalamiento.
      * [Internal Load Balancer](https://console.cloud.google.com/compute/instanceGroups/details/us-west3-a/subscriber-worker-west-group?project=ifpv-drone-racing-league-003&hl=en)
      * Autoscaling basado en el uso del CPU (60%)
