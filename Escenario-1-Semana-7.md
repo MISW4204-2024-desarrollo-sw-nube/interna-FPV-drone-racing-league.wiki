@@ -16,7 +16,7 @@ Pruebas de capacidad. Se busca encontrar la capacidad máxima de usuarios concur
 
 # Criterios de aceptación
 
-1. Se encontró una cantidad máxima de usuarios concurrentes donde el sistema se mantiene estable (5000ms de tiempo de respuesta promedio y 95% de respuestas válidas).
+1. Se encontró una cantidad máxima de usuarios concurrentes donde el sistema se mantiene estable (10000ms de tiempo de respuesta promedio y 95% de respuestas válidas).
 2. El uso de la CPU y la RAM no deben superar el 60% y 60% respectivamente.
 3. Cuando se supera el CPU y la RAM la aplicación hace autoscaling
 
@@ -67,9 +67,9 @@ APM:
 
 Las pruebas se dispararán a las máquinas virtuales que están montadas en GCP. Las máquinas requeridas son:
 
-- Instance Group de la API con autoscaling
+- Cloud run de la API con autoscaling (0-5 instancias con 512 MiB de RAM y 1VCPU)
 - VM de Autenticador 
-- Instance Group de workers
+- Cloud run de workers  (0-5 instancias con 1 GiB de RAM y 1VCPU)
 - Cloud Pub/Sub
 
 Las máquinas que estamos usando ahora son para el instancgroup de la API, e2-micro, es decir que tienen hasta 1VCPU y 1GB de RAM.
@@ -114,45 +114,22 @@ En el primer caso, como se ve en el snippet de código superior, se modificó el
 
 Los resultados se pueden explorar en el siguiente zip:
 
-[escenario1Iteracion1.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15284377/escenario1Iteracion1.zip)
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/a205a859-64fc-4dbf-b8e0-a632b1c52f0c)
 
 Conclusiones: 
 
-1. Tenemos un pico de respuestas rápidas al iniciar la aplicación. 
-    ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/9f5ca8dd-5aec-491e-8233-3318b910f06a)
-2. El autoescalamiento funciona mucho mejor pues se demora menos en escalar.
-    1. Ahora usamos imágenes de máquinas de GCP que tienen todas las imágenes de Docker compiladas, haciendo que la ejecución sea rapidísima. 
-5. El auto escalamiento funciona como se espera.
-    ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/b78a4ffa-5cbd-46db-b6a6-a0d0c6f0f734)
-6. Hay un mejor desempeño, en tiempo de respuesta pero tenemos respuestas muy demoradas y bastantes errores 504. Deben ser del balanceador de carga.
-7. Hay una descarga desigual de carga, us-west-1 recibe el doble que us-east-1.
-    ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/c9709131-c95d-485d-b5c2-89196ce504cb)
+1. Hay una mejora sustancial, ahora el sistema es capaz de soportar alrededor de 150 usuarios concurrentes con > 95% de respuesta y < 4000 ms de tiempo de respuesta.
+2. Creemos que esto sucede porque cloud run tiene una mejor configuración de las máquinas que corren nuestras imágenes de docker
+3. También creemos que esto sucede porque los balanceadores de carga de cloud run están configurados de mejor manera para balancear la carga de manera correcta (por lo que Cloud Run es PaaS).
 
-Logs Load Balancer:
+[escenario1simulation-20240526191702367.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15448682/escenario1simulation-20240526191702367.zip)
 
-En la siguiente imagen podemos ver algunos de los logs que tenemos sobre errores en el balanceador de carga
+## Iteración 2 *Aumentar la cantidad de usuarios para tener una mayor tasa de respuestas de error*
 
-### Failed to connect to backend
-![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/e9149f90-70d7-43ee-a681-d67bafe7b3a8)
-### Client timed out
-![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/6c95629b-fe25-4375-aae0-0294680d193a)
-### Response sent by backend
-![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/00acecd1-943c-4644-b4fb-c40c72f5ef86)
-
-
-[escenario1Iteracion1.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15284396/escenario1Iteracion1.zip)
-
-## Iteración 2 *Misma cantidad de usuarios pero con ajustes del balanceador de carga*
-
-Ajustes del balanceador: 
-
-1. Repartir carga por cantidad de solicitudes
-2. Aumentar el tiempo para un timeout
-3. Cambiar la manera en que se reparte la carga en los backends
 
 | Usuarios Concurrentes | Incremento | Tiempo por incremento | Cantidad de incrementos |
 | ----------------------| ---------- | --------------------- | ----------------------- |
-| 75 | 5 | 25 | 10 |
+| 150| 10 | 10 | 10 |
 
 
 ```kotlin
@@ -161,11 +138,11 @@ init {
       signupLogin.injectOpen(atOnceUsers(1)),
       processVideo.injectClosed(
         constantConcurrentUsers(0).during(10),
-        incrementConcurrentUsers(5)
+        incrementConcurrentUsers(10)
           .times(10)
-          .eachLevelLasting(25)
+          .eachLevelLasting(10)
           .separatedByRampsLasting(2)
-          .startingFrom(75)
+          .startingFrom(150)
       )
     ).protocols(httpProtocol)
   }
@@ -173,31 +150,23 @@ init {
 
 Resultados:
 
-[escenario1Iteracion2.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15284505/escenario1Iteracion2.zip)
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/9ce7cf99-3d01-493a-89c8-b221b2f8d69f)  
+
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/239a0b0a-825f-4085-bdd5-30407de41dd8)  
+
+[escenario1Iteracion2.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15448709/escenario1Iteracion2.zip)
 
 Conclusiones:
 
-1. La cantidad de erores aumentó
-2. La latencia de las respuestas disminuyó bastante, de un promedio de 30s a <6s. Esto puede relejar una configuración de timeouts.
-3. La distribución de carga de los balanceadores no es homogenea. Las instancias de la zona us-west-1 reciben menos carga y no tienen necesidad de escalar
-4. El tiempo que se demora el servicio en responder en us-east-1 vs us-west-1 es alto. En el primero dura alrededor de 1s, mientras que en el segundo dura alrededor de 3s.
+1. Se mantiene un promedio de respuesta > a 95% de respuesta hasta alrededor de 280 usuarios concurrentes.
+2. Tenemos una mayor cantidad de instancias corriendo en simultáneo  
+  - ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/f3fdd7b0-18d2-467d-b97c-27999486502f)
 
-![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/aa9f4501-2a94-4cbc-b73f-871af3e76c96)
-
-Instancias us-west-1
-
-![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/5e89cf51-2987-4245-a12a-374cea742fc4)
-
-Instancias us-east-1 
-
-![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/f551eda3-3436-4a4d-a9cf-a62bbb95b86b)
-
-
-## Iteración 3 *Explorar cantidad máxima de usuarios concurrentes con 3 instancias*
+## Iteración 3 *Explorar cantidad máxima de usuarios concurrentes con 8 instancias*
 
 | Usuarios Concurrentes | Incremento | Tiempo por incremento | Cantidad de incrementos |
 | ----------------------| ---------- | --------------------- | ----------------------- |
-| 125| 25| 10 | 20 |
+| 250| 20 | 10 | 20 |
 
 ```kotlin
 init {
@@ -205,74 +174,44 @@ init {
       signupLogin.injectOpen(atOnceUsers(1)),
       processVideo.injectClosed(
         constantConcurrentUsers(0).during(10),
-        incrementConcurrentUsers(25)
-          .times(11)
+        incrementConcurrentUsers(20)
+          .times(10)
           .eachLevelLasting(10)
-          .separatedByRampsLasting(5)
-          .startingFrom(125)
+          .separatedByRampsLasting(2)
+          .startingFrom(250)
       )
     ).protocols(httpProtocol)
   }
 ```
 
-Con una carga tan alta como la anterior se logró hacer que las instancias de us-west-1 escalaran, puesto que el balanceador al tener tanta carga se vio forzado a repartirla mas equitativamente hacia ambos instance groups.
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/85340c81-7051-4609-954a-5c8ed923be8c)
 
-![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/6a4f7b22-f6d3-4fb2-836d-760fdcb68ad8)
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/29c5636f-1f31-4347-9599-b9ad08e7a7f1)
 
-![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/92e0a94e-492d-4e34-94dc-6c62cee2f672)
-
-![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/3ba1a84f-1296-4dc5-a812-894f662731ac)
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/b91a820e-f478-4a6a-92d3-62f1c382ab27)
 
 
 Conclusiones: 
-Ha disminuido sustancialmente la cantidad de usuarios concurrentes que se soportan en la aplicación. Esto se puede explicar con los cambios que se hicieron a nuestras instancias, ya que ahora usamos e2-micro.
 
-[escenario1Iteracion3.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15284506/escenario1Iteracion3.zip)
+Ha aumentado sustancialmente la capacidad de la aplicación. Se soportan más de 100 usuarios por instancia de la aplicación en cloud run.
+
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/2b496684-8d72-4bfb-8cf0-d821a416d706)
+
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/1236760a-1abc-480d-9c61-508f6b834f9b)
+
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/211f86b2-cd10-4997-86bd-ed43316c29eb)
+
+[escenario1Iteracion3.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15448721/escenario1Iteracion3.zip)
 
 ## Conclusiones generales
 
-1. Han bajado los errores del servicio sustancialmente
-2. La aplicación es capaz de soportar una fracción de la carga anterior, pues se le recortaron los recursos sustancialmente.
-3. El balanceador de carga tiene dificultad repartiendo la carga de manera equitativa entre regiones pues una está mucho más lejos que la otra y añade una latencia sustancial.
-
-Para verificar la carga mínima corrimos la siguiente prueba:
-
-```kotlin
-    setUp(
-      signupLogin.injectOpen(atOnceUsers(1)),
-      processVideo.injectClosed(
-        constantConcurrentUsers(0).during(10),
-        incrementConcurrentUsers(5)
-          .times(20)
-          .eachLevelLasting(5)
-          .separatedByRampsLasting(5)
-          .startingFrom(5)
-      )
-    ).protocols(httpProtocol)
-```
-
-60 usuarios concurrentes
-
-
-![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/59756d23-ded6-4d03-b55b-dceb8d63ce5a)
-
-Como vemos, la cantidad de usuarios concurrentes parece no afectar la respuesta, siempre hay un pico de errores al principio y después se estabiliza la aplicación. Revisando las respuestas que recibe Gatling, este recibe varias veces lo siguiente:
-
-[escenario1IteracionFinal.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15284518/escenario1IteracionFinal.zip)
-
-![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/e62a89f5-4aa1-413a-be4d-5265763189f6)
-
-![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/9ded4525-2651-48f8-a374-72b40ded9b21)
-
+1. Hay pocos o 0 errores en el sistema
+2. Se soporta una cantidad estable de usuarios concurrentes usando cloud run
+3. Podemos tener hasta 100 usuarios concurrentes por instancia sin afectar el tiempo de respuesta y la cantidad de errores de la aplicación. (95% y 10000ms).
 
 ### Cuellos de botella
 
-1. Guardado de imágenes
-    - Pensábamos que subir las imágenes a Cloud Storage podría solucionar nuestros problemas de latencia síncrona en el guardado de archivos, pero esto se empeoró por lo que ahora se hacen llamados a la API de Cloud Storage. 
-    - No son sólo los guardados sino las lecturas, pues hemos visto un incremento en el tiempo promedio que le toma a celery terminar una tarea (35s a 100s).
-    - Además, el tipo de prueba implica que tenemos un sólo usuario que hace la concurrencia (pues los workers comparten el token). Esto implica que es posible que varios usuarios concurrentes de la prueba suban el mismo archivo. Limitando la calidad de las pruebas.
-3. Capacidad de cpu:
-    - Hay máquinas de GCP que tiene mejor balances de CPU/RAM, puede nos sean útiles. 
-    - Bajar el CPU para ahorrar nuestros créditos de GCP redujo la capacidad de procesamiento de nuestra aplicación.
+1. Conexiones de la base de datos. Al aumentar la cantidad de instancias nos estamos acercando al límite de conexiones concurrentes de cloud sql a un PostgreSQL
+2. Cantidad de instancias de cloud run. El límite de instancias en cloud run es la cantidad de carga que podemos recibir de manera concurrente a la API del uploader. 
 
 
