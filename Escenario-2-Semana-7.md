@@ -21,9 +21,9 @@ Pruebas de carga: Con una carga inicial baja (1 video en 10 segundos), pero que 
 
 Las pruebas se dispararán a las máquinas virtuales que están montadas en GCP. Las máquinas requeridas son:
 
-- Instance Group de la API con autoscaling (1VCPU y 1Gb RAM)
+- Cloud Run de la API con autoscaling (1VCPU y 512MiB RAM) (0-5)
 - VM de Autenticador 
-- Instance Group de workers (2VCUP y 2Gb Ram)
+- Cloud Run de workers (1VCUP y 1Gb Ram) (0-8)
 - Cloud Pub/Sub
 
 
@@ -101,24 +101,25 @@ init {
 | ----------------------| ---------- | --------------------- |
 | 1 cada 10 segundos | 10 | 3 minutos |
 
-[escenario2iteracion1.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15055192/escenario2iteracion1.zip)
+[escenario2Iteracion1.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15448923/escenario2Iteracion1.zip)
 
-1. El sistema empieza a escalar al empezar a procesar un sólo video, puesto que las políticas de autoescalamiento están relacionadas al uso de CPU y procesar un video consume hasta el 80% del CPU.
-2. El sistema falla al recibir más de 5 solicitudes por segundos, el servidor de flask que tiene el procesador de archivos crashea y no es capaz de procesar ningún video.  
-      ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/0a3333bc-8944-4117-9b72-ef9952502556)  
-      ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/ed0e7e93-7e16-486b-984a-02c8781b3b34)
-3. El autoescalamiento es instantaneo
-     ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/424de6b9-8df5-46b9-93ed-b26b9ebc01bd)
+1. El sistema encola las tareas que no ha podido asignar a un cloud instance
+2. El sistema se demora entre 120s y 300s para procesar un video (por el tiempo que duró encolando)
+3. El uso de memoria y CPU de los workers está siempre cerca al 100%.  
+  -  ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/e6543245-9ee2-4f07-840e-2b7abf3bd52d)
+4. Todos los videos se procesan de manera efectiva. 
+Encolamiento:
 
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/9704cc99-d84e-4ee1-a009-ee011f2481e5)
 
-### Iteración 2: *cual es el tiempo mínimo de procesamiento que mantiene los workers estables*
+### Iteración 2: *Cómo disminuimos el tiempo de encolamiento para que se mantengan estables los tiempos de procesamineto de videos*
 
 ```kotlin
 init {
     setUp(
       signupLogin.injectOpen(atOnceUsers(1)),
       processVideo.injectOpen(
-        rampUsersPerSec(1/30.0).to(1).during(180)
+        rampUsersPerSec(1/30.0).to(1/10.0).during(180)
       )
     ).protocols(httpProtocol)
   }
