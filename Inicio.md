@@ -131,6 +131,6 @@ Minuto 3 en adelante.
 - [x] Balanceador de carga entre regiones para la API [con autoescalamiento por región](https://console.cloud.google.com/net-services/loadbalancing/details/httpAdvanced/uploader-load-balancer?project=ifpv-drone-racing-league-003&hl=en)
 - [x] Requerimientos funcionales. 
 - [x] Colecciones, documentación y escenarios de pruebas en Postman. [LINK](https://documenter.getpostman.com/view/9218623/2sA3BobXsu).
-- [x] [Plan de análisis de capacidad](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/wiki/E3-%E2%80%90-Plan-de-An%C3%A1lisis-de-Capacidad). 
+- [x] [Plan de análisis de capacidad](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/wiki/E4-%E2%80%90-Plan-de-An%C3%A1lisis-de-Capacidad). 
   - [Escenario 1](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/wiki/Escenario-1-Semana-7)
-  - [Escenario 2](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/wiki/Escenario-2-Semana-5#entorno)
+  - [Escenario 2](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/wiki/Escenario-2-Semana-7)
