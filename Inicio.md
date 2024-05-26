@@ -119,7 +119,7 @@ Minuto 3 en adelante.
 
 ## Entrega 5
 
-[Release](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/releases/tag/v4.0)
+[Release](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/releases/tag/v5.0)
 
 [Video](https://www.youtube.com/watch?v=5x68zEnIlOE).
 
