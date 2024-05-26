@@ -131,8 +131,6 @@ init {
 
 En este caso se es capaz de cargar una instancia para cada una las llamadas que no se encolan. La cantidad de instancias que están corriendo al mismo tiempo es baja (3) por lo que podemos asumir que se demora entre 
 
-![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/ffe6e3b5-ae2e-4752-8a4e-a1b8e9daecc1)
-
 ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/c35b771f-d7d7-4d2c-9b24-db0b45dc3344)
 
 ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/eac9125a-83ac-4b79-a3ac-2991fa943ad6)
@@ -176,8 +174,6 @@ init {
 1. 1 cada 15 segundos son 4 videos por minuto, capacidad que en el mejor o el peor de los casos implica cuatro instancias de workers concurrentes.
 
 [escentario2Iteracion3.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15449101/escentario2Iteracion3.zip)
-
-![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/d0159078-0528-4dbe-9a4e-bc77c2ca980b)
 
 ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/9765c3bd-77f8-43f5-9c58-31d766359c76)
 
