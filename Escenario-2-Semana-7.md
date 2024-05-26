@@ -1,0 +1,206 @@
+# Objetivo
+
+Determinar numero de usuarios concurrentes que la aplicación soporta sin degradar su rendimiento.
+
+# Objetivos específicos
+
+- Identificar cual es el tiempo de procesamiento de un video pequeño o grande en situaciones de baja y alta carga.
+- Validar si el sistema cumple con los requisitos esperados.
+  - Procesamiento video corto: 6 segundos
+  - Procesamiento video largo: 5 minutos
+
+# Descripción general
+
+Hacer pruebas de carga, con un video corto, donde la cantidad de usuarios va incrementando con el tiempo. Se espera hacer multiples pruebas de carga y medir el tiempo de procesamiento de un video. 
+
+# Tipos de pruebas a realizar
+
+Pruebas de carga: Con una carga inicial baja (1 video en 10 segundos), pero que va aumentando hasta 10 videos por segundo.
+
+# Entorno
+
+Las pruebas se dispararán a las máquinas virtuales que están montadas en GCP. Las máquinas requeridas son:
+
+- Instance Group de la API con autoscaling (1VCPU y 1Gb RAM)
+- VM de Autenticador 
+- Instance Group de workers (2VCUP y 2Gb Ram)
+- Cloud Pub/Sub
+
+
+# Criterios de aceptación
+
+- tiempo promedio de procesamiento de un video: 5 minutos
+- tiempo promedio de procesamiento de un video pequeño (< 20 segundos de duración): 6 segundos. 3Mbs
+- tiempo promedio de procesamiento de un video grande (máximo 1 minutos de duración): 5 minutos
+
+# Datos de prueba
+
+- Cuenta de usuario con login y password compartida por todos los usuarios concurrentes.
+- Archivos de video pequeños de 20 segundos y cuyo peso sea de máximo 3Mbs.
+- Archivos de video grandes de 1 minuto o más
+
+# Iteraciones
+
+La idea es hacer varias iteraciones con dos objetivos:
+
+1. Encontrar la cantidad máxima de usuarios concurrentes donde el sistema se mantiene estable. Esto debe suceder una cantidad indefinida de veces hasta cumplir el objetivo.
+2. Verificar si la cantidad máxima encontrar si cumple con los criterios de aceptación.
+
+# Configuración del sistema
+
+- El sistema debe estar desplegado de manera reciente.
+- Todos los contenedores deben estar sanos.
+- Las herramientas (APM) para tomar mediciones sobre la aplicación están configuradas y funcionando correctamente.
+- Las herramientas para hacer las pruebas de carga sobre la aplicación están configuradas correctamente.
+
+# Herramientas para la prueba
+
+Pruebas de carga: 
+- Gatling
+
+APM: 
+ - Cloud Monitoring
+
+# Métricas
+
+- Tiempo de procesamiento de video (calculado con la base de datos)
+- Cantidad de CPU siendo usado
+- Porcentaje de respuestas válidas (no 500)
+- Cantidad de usuarios concurrentes
+- Cantidad de solicitudes por minuto
+
+# Riesgos
+
+No se va a medir:
+
+- Cantidad de archivos de video de un mismo tamaño por intervalo de tiempo
+- Tiempo de encolamiento de un video
+- Capacidad de encolamiento de videos (google cloud pub/sub)
+
+# Entorno
+
+Las pruebas se dispararán a las máquinas virtuales que están montadas en GCP. Esto se hará desde el computador local de el tester que es capaz de correr y configurar [gatling](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/blob/develop/load-tests/src/gatling/kotlin/cloud/Escenario1Simulation.kt).
+
+## Archivos pequeños
+
+### Iteración 1 *tiempo promedio de procesamiento dado 1 usuario cada 10 segundos hasta 10 usuarios por segundo*
+
+
+```kotlin
+init {
+    setUp(
+      signupLogin.injectOpen(atOnceUsers(1)),
+      processVideo.injectOpen(
+        rampUsersPerSec(0.1).to(10.0).during(180)
+      )
+    ).protocols(httpProtocol)
+  }
+```
+
+| Usuarios Concurrentes Iniciales | Usuarios concurrentes máximos| Tiempo para incrementar | 
+| ----------------------| ---------- | --------------------- |
+| 1 cada 10 segundos | 10 | 3 minutos |
+
+[escenario2iteracion1.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15055192/escenario2iteracion1.zip)
+
+1. El sistema empieza a escalar al empezar a procesar un sólo video, puesto que las políticas de autoescalamiento están relacionadas al uso de CPU y procesar un video consume hasta el 80% del CPU.
+2. El sistema falla al recibir más de 5 solicitudes por segundos, el servidor de flask que tiene el procesador de archivos crashea y no es capaz de procesar ningún video.  
+      ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/0a3333bc-8944-4117-9b72-ef9952502556)  
+      ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/ed0e7e93-7e16-486b-984a-02c8781b3b34)
+3. El autoescalamiento es instantaneo
+     ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/424de6b9-8df5-46b9-93ed-b26b9ebc01bd)
+
+
+### Iteración 2: *cual es el tiempo mínimo de procesamiento que mantiene los workers estables*
+
+```kotlin
+init {
+    setUp(
+      signupLogin.injectOpen(atOnceUsers(1)),
+      processVideo.injectOpen(
+        rampUsersPerSec(1/30.0).to(1).during(180)
+      )
+    ).protocols(httpProtocol)
+  }
+```
+
+| Usuarios Concurrentes Iniciales | Usuarios concurrentes máximos| Tiempo para incrementar | 
+| ----------------------| ---------- | --------------------- |
+| 1 cada 30 segundos | 1 por segundos | 3 minutos |
+
+[esscenario2Iteracion2.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15284652/esscenario2Iteracion2.zip)
+
+En este caso pasa lo mismo que en lo anterior, las instancias de los workers intentan procesar varios videos a la vez y terminan crasheando. El instance group los reinicia de manera automática. 
+
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/ffe6e3b5-ae2e-4752-8a4e-a1b8e9daecc1)
+
+
+### Iteración 3: *cómo evito encolar*
+
+```kotlin
+init {
+    setUp(
+      signupLogin.injectOpen(atOnceUsers(1)),
+      processVideo.injectOpen(
+        rampUsersPerSec(1/60.0).to(1/30.0).during(300)
+      )
+    ).protocols(httpProtocol)
+  }
+```
+
+| Usuarios Concurrentes Iniciales | Usuarios concurrentes máximos| Tiempo para incrementar | 
+| ----------------------| ---------- | --------------------- |
+| 1 cada 60 segundos | 1 cada 30 segundos | 3 minutos |
+
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/0828cde6-af41-4be5-91f5-53d4bb678f33)
+  
+[escenario2Iteracion3.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15284666/escenario2Iteracion3.zip)
+
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/0233d06f-51f6-4342-90c3-ad348fced7fa)
+
+
+1. La cantidad máxima de tareas por minuto son 6. Esto depende del momento donde se envíen
+2. El promedio de tiempo que toma una tarea en procesar por cada archivo de video (pequeño) es de 30 segundos.
+3. No hubo encolamiento pues el tiempo de procesamiento se mantuvo estable.
+4. El tiempo promedio de procesamiento fue de 50 segundos por video.
+
+## Archivos grandes
+
+Para la ejecución de estas iteraciones de usa el archivo Escenario2BigSimulation `gradle gatlingRun-cloud.Escenario2BigSimulation`
+
+# Iteración 1 *como evito encolar*
+
+Por lo visto en las iteraciones de archivos pequeños es importante entender cómo evito el encolamiento de archivos de procesamiento. 
+
+```kotlin
+init {
+    setUp(
+      signupLogin.injectOpen(atOnceUsers(1)),
+      processVideo.injectOpen(
+        rampUsersPerSec(1/60.0).to(1/30.0).during(300)
+      )
+    ).protocols(httpProtocol)
+  }
+```
+
+| Usuarios Concurrentes Iniciales | Usuarios concurrentes máximos| Tiempo para incrementar | 
+| ----------------------| ---------- | --------------------- |
+| 1 cada 120 segundos | 1 cada 60 segundos | 3 minutos |
+
+1. Cuando una instancia del worker recibe más de dos solicitudes simultáneas se crashea. En este caso sucedió sólo para uno de los workers.
+  - ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/4a86141d-0e87-4be0-b628-679dae5f43af)
+2. El tiempo promedio de procesamiento son 4 minutos. Esto debido a que varios no fueron capaces de terminar y los que si duraron entre 3 y 5 minutos.
+
+[escenario2Iteracion4.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15284725/escenario2Iteracion4.zip)
+
+## Conclusiones
+
+Sin bajar la calidad del servicio.
+
+1. El sistema, en su estado actual, soporta 6 tareas de encolamiento por minuto para tareas cortas.
+2. El sistema soporta 3 tarea de encolamiento cada 5 minutos~ para tareas largas.
+
+### Cuellos de botella
+
+1. No tener un servicio de encolamiento que además de encolar balancee la carga para que los workers no procesen más de un video a la vez.
+3. La librería que estamos usando puede estar haciendo procesamiento extra. Podemos usar FFMPEG (que es lo que usa moviepy por debajo).
