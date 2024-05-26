@@ -201,6 +201,10 @@ Ha aumentado sustancialmente la capacidad de la aplicación. Se soportan más de
 
 ![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/211f86b2-cd10-4997-86bd-ed43316c29eb)
 
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/b50df653-5155-4ea5-af44-30163fd80e12)
+
+![image](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/assets/31115265/4e99de7c-87ba-43e4-b89e-9229de9b0396)
+
 [escenario1Iteracion3.zip](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15448721/escenario1Iteracion3.zip)
 
 ## Conclusiones generales
