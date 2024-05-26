@@ -123,12 +123,10 @@ Minuto 3 en adelante.
 
 [Video](https://www.youtube.com/watch?v=5x68zEnIlOE).
 
-- [x] Documento. [E5- Arquitectura de la aplicación.pdf](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15448387/E5-.Arquitectura.de.la.aplicacion.pdf)
-- [x] Balanceador de carga para el servicio de worker con autoescalamiento.
-     * [Internal Load Balancer](https://console.cloud.google.com/compute/instanceGroups/details/us-west3-a/subscriber-worker-west-group?project=ifpv-drone-racing-league-003&hl=en)
-     * Autoscaling basado en el uso del CPU (60%)
-     * [Worker instance group](https://console.cloud.google.com/storage/browser/ifpv-videos;tab=objects?forceOnBucketsSortingFiltering=true&project=ifpv-drone-racing-league-003&prefix=&forceOnObjectsSortingFiltering=false)
-- [x] Balanceador de carga entre regiones para la API [con autoescalamiento por región](https://console.cloud.google.com/net-services/loadbalancing/details/httpAdvanced/uploader-load-balancer?project=ifpv-drone-racing-league-003&hl=en)
+- [x] Documento. [E8- Arquitectura de la aplicación.pdf](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/files/15449164/E8-.Arquitectura.de.la.aplicacion.pdf)
+- [x] Cloud Run
+     * Cloud Run para Uploader
+     * Cloud Run para el worker
 - [x] Requerimientos funcionales. 
 - [x] Colecciones, documentación y escenarios de pruebas en Postman. [LINK](https://documenter.getpostman.com/view/9218623/2sA3BobXsu).
 - [x] [Plan de análisis de capacidad](https://github.com/MISW4204-2024-desarrollo-sw-nube/interna-FPV-drone-racing-league/wiki/E4-%E2%80%90-Plan-de-An%C3%A1lisis-de-Capacidad). 
